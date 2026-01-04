@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.my.campussharing.mapper.MaterialTagMapper">
+
+    <resultMap id="BaseResultMap" type="com.my.campussharing.domain.MaterialTag">
+            <id property="id" column="id" />
+            <result property="material_id" column="material_id" />
+            <result property="tag_id" column="tag_id" />
+            <result property="create_time" column="create_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,material_id,tag_id,create_time,update_time
+    </sql>
+
+    <!--根据资料ID获取所关联标签-->
+    <select id="getTagByMaterialId" resultType="com.my.campussharing.domain.Tag">
+        SELECT t.id,t.name, mt.id as materialTagId
+        FROM material_tag mt
+        LEFT JOIN tag t ON mt.tag_id = t.id
+        WHERE mt.material_id = #{materialId}
+    </select>
+
+
+</mapper>

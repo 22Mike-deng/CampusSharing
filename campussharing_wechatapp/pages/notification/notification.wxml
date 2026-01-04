@@ -1,0 +1,87 @@
+<!--pages/notification/notification.wxml-->
+<view class="notification-container">
+  <!-- 我的互动入口 -->
+  <view class="interaction-entry" bindtap="goToInteraction">
+    <view class="entry-content">
+      <image src="/images/interaction.png" mode="aspectFit" class="entry-icon"></image>
+      <view class="entry-text">
+        <view class="entry-title">我的互动</view>
+        <view class="entry-desc">评论和回复</view>
+      </view>
+    </view>
+    <image src="/images/arrow-right.png" mode="aspectFit" class="arrow-icon"></image>
+  </view>
+  
+  <!-- 通知列表标题栏 -->
+  <view class="notification-header">
+    <view class="notification-title">通知消息</view>
+    <view class="notification-actions">
+      <text class="action-btn" bindtap="markAllAsRead">全部已读</text>
+      <text class="action-btn" bindtap="clearAllRead">清除已读</text>
+    </view>
+  </view>
+  
+  <!-- 空状态 -->
+  <view wx:if="{{isEmpty}}" class="empty-state">
+    <image src="/images/empty.png" mode="aspectFit" class="empty-icon"></image>
+    <text class="empty-text">暂无通知消息</text>
+  </view>
+  
+  <!-- 通知列表 -->
+  <view wx:else class="notification-list">
+    <view wx:for="{{notificationList}}" wx:key="id" class="notification-item" bindtap="handleNotificationTap" data-item="{{item}}">
+      <!-- 通知类型图标 -->
+      <view class="item-icon">
+        <image wx:if="{{item.type === 0}}" src="/images/system.png" mode="aspectFit"></image>
+        <image wx:elif="{{item.type === 1}}" src="/images/audit.png" mode="aspectFit"></image>
+        <image wx:elif="{{item.type === 2}}" src="/images/comment.png" mode="aspectFit"></image>
+        <image wx:else src="/images/reply.png" mode="aspectFit"></image>
+      </view>
+      
+      <!-- 通知内容 -->
+      <view class="item-content">
+        <view class="item-header">
+          <text class="item-title">{{item.title}}</text>
+          <!-- 未读红点 -->
+          <view wx:if="{{item.is_read === 0}}" class="unread-dot"></view>
+        </view>
+        <text class="item-desc">{{item.content}}</text>
+        <view class="item-footer">
+          <text class="item-time">{{item.create_time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 加载更多 -->
+  <view wx:if="{{loading && !isEmpty}}" class="loading-more">
+    <text>加载中...</text>
+  </view>
+  
+  <!-- 没有更多数据 -->
+  <view wx:if="{{!hasMore && !isEmpty}}" class="no-more">
+    <text>没有更多数据了</text>
+  </view>
+  
+  <!-- 通知详情弹窗 -->
+  <view wx:if="{{showDetailModal}}" class="detail-modal-overlay" bindtap="closeDetailModal">
+    <view class="detail-modal-content" catchtap="">
+      <!-- 弹窗头部 -->
+      <view class="modal-header">
+        <text class="modal-title">通知详情</text>
+        <view class="modal-close" bindtap="closeDetailModal">
+          <text class="close-icon">×</text>
+        </view>
+      </view>
+      
+      <!-- 弹窗内容 -->
+      <view class="modal-body" wx:if="{{currentNotification}}">
+        <view class="detail-title">{{currentNotification.title}}</view>
+        <view class="detail-content">{{currentNotification.content}}</view>
+        <view class="detail-footer">
+          <text class="detail-time">{{currentNotification.create_time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

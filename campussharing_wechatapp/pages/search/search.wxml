@@ -1,0 +1,73 @@
+<!--pages/search/search.wxml-->
+<!-- 加载状态 -->
+<view class="loading-container" wx:if="{{isLoading && searchResult.length === 0}}">
+  <van-loading type="spinner" color="#1989fa" size="30px" />
+  <text class="loading-text">搜索中...</text>
+</view>
+
+<!-- 搜索页面 -->
+<view class="search-page" wx:else>
+  <!-- 顶部搜索栏 -->
+  <view class="search-bar">
+    <input 
+      class="search-input"
+      placeholder="搜索资料标题/标签"
+      placeholder-class="search-placeholder"
+      value="{{keyword}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+      bindconfirm="onSearch"
+    />
+    <button class="search-btn" bindtap="onSearch" style="width: 120rpx; font-size: 28rpx; background-color: #1989fa; color: #fff;">搜索</button>
+  </view>
+  
+  <!-- 搜索结果区域 -->
+  <view class="search-result-container">
+    <!-- 搜索结果统计 -->
+    <view class="result-stat" wx:if="{{searchResult.length > 0}}">
+      <text>找到 {{searchResult.length}} 条相关资料</text>
+    </view>
+    
+    <!-- 搜索结果列表 -->
+    <view class="result-list">
+      <view 
+        class="material-item" 
+        wx:for="{{searchResult}}" 
+        wx:key="id"
+        bindtap="onMaterialClick"
+        data-material="{{item}}"
+      >
+        <image class="material-cover" src="{{item.cover}}" mode="aspectFill"></image>
+        <view class="material-info">
+          <text class="material-title">{{item.title}}</text>
+          <view class="material-meta">
+            <text class="material-uploader">{{item.uploaderName}}</text>
+            <text class="material-category">{{item.categoryName}}</text>
+          </view>
+          <view class="material-stats">
+            <text class="stat-item">下载 {{item.downloadCount}}</text>
+            <text class="stat-item">浏览 {{item.viewCount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 空结果提示 -->
+    <view class="empty-result" wx:if="{{!isLoading && searchResult.length === 0 && keyword}}">
+      <image class="empty-icon" src="/images/empty.png" mode="aspectFit"></image>
+      <text class="empty-text">没有找到相关资料</text>
+      <text class="empty-hint">试试其他关键词吧</text>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <van-loading type="spinner" color="#1989fa" size="24px" />
+      <text class="load-more-text">加载中...</text>
+    </view>
+    
+    <!-- 没有更多数据 -->
+    <view class="no-more" wx:if="{{!hasMore && searchResult.length > 0}}">
+      <text>没有更多数据了</text>
+    </view>
+  </view>
+</view>

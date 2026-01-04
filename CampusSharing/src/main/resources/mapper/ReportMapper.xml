@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.my.campussharing.mapper.ReportMapper">
+
+    <resultMap id="BaseResultMap" type="com.my.campussharing.domain.Report">
+            <id property="id" column="id" />
+            <result property="reporter_id" column="reporter_id" />
+            <result property="reported_user_id" column="reported_user_id" />
+            <result property="material_id" column="material_id" />
+            <result property="comment_id" column="comment_id" />
+            <result property="reason" column="reason" />
+            <result property="description" column="description" />
+            <result property="status" column="status" />
+            <result property="admin_id" column="admin_id" />
+            <result property="handle_result" column="handle_result" />
+            <result property="create_time" column="create_time" />
+            <result property="handle_time" column="handle_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,reporter_id,reported_user_id,material_id,comment_id,reason,
+        description,status,admin_id,handle_result,create_time,
+        handle_time
+    </sql>
+</mapper>

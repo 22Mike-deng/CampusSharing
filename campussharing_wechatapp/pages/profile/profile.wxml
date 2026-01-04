@@ -1,0 +1,125 @@
+<!--pages/profile/profile.wxml-->
+<view class="profile-container">
+
+  <!-- 未登录状态 -->
+  <view class="not-logged-in" wx:if="{{!isLoggedIn}}">
+    <view class="login-card">
+      <view class="avatar-placeholder">
+        <image src="/images/default-avatar.svg" class="avatar"></image>
+      </view>
+      <view class="login-tip">登录后享受更多功能</view>
+      <button class="login-btn" bindtap="goToLogin">立即登录</button>
+    </view>
+  </view>
+  
+  <!-- 已登录状态 -->
+  <view class="logged-in" wx:if="{{isLoggedIn}}">
+    <!-- 用户信息区 -->
+    <view class="user-info-card">
+      <view class="user-basic-info">
+        <view class="avatar-container">
+          <image src="{{userInfo.avatar || '/images/default-avatar.svg'}}" class="avatar"></image>
+          <view class="online-status"></view>
+        </view>
+        <view class="user-details">
+          <view class="username">{{userInfo.nickname || '未知昵称'}}</view>
+          <view class="user-id">账号：{{userInfo.username || '未知账号'}}</view>
+
+        </view>
+      </view>
+      
+      <view class="user-stats">
+        <view class="stat-item">
+          <view class="stat-number">{{userStats.uploadCount || 0}}</view>
+          <view class="stat-label">上传资料</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-number">{{userStats.downloadCount || 0}}</view>
+          <view class="stat-label">下载次数</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-number">{{userStats.favoriteCount || 0}}</view>
+          <view class="stat-label">我的收藏</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能导航区 -->
+    <view class="function-nav">
+      <view class="nav-item" bindtap="navigateToMyMaterials">
+        <view class="nav-icon-container primary">
+          <image src="/images/icons/document.svg" class="nav-icon-image"></image>
+        </view>
+        <view class="nav-content">
+          <view class="nav-title">我的资料</view>
+          <view class="nav-desc">我上传的学习资料</view>
+        </view>
+        <image src="/images/icons/arrow-right.svg" class="arrow-icon"></image>
+      </view>
+
+      <view class="nav-item" bindtap="navigateToMyFavorites">
+        <view class="nav-icon-container secondary">
+          <image src="/images/icons/heart.svg" class="nav-icon-image"></image>
+        </view>
+        <view class="nav-content">
+          <view class="nav-title">我的收藏</view>
+          <view class="nav-desc">已收藏的学习资料</view>
+        </view>
+        <image src="/images/icons/arrow-right.svg" class="arrow-icon"></image>
+      </view>
+
+      <view class="nav-item" bindtap="navigateToMyDownloads">
+        <view class="nav-icon-container accent">
+          <image src="/images/icons/download.svg" class="nav-icon-image"></image>
+        </view>
+        <view class="nav-content">
+          <view class="nav-title">下载记录</view>
+          <view class="nav-desc">已下载的学习资料</view>
+        </view>
+        <image src="/images/icons/arrow-right.svg" class="arrow-icon"></image>
+      </view>
+    </view>
+
+    <!-- 应用设置区 -->
+    <view class="settings-nav">
+      <view class="nav-item" bindtap="navigateToPersonalSettings">
+        <view class="nav-icon-container gray">
+          <image src="/images/icons/user-circle.svg" class="nav-icon-image"></image>
+        </view>
+        <view class="nav-content">
+          <view class="nav-title">个人设置</view>
+          <view class="nav-desc">编辑个人信息和偏好</view>
+        </view>
+        <image src="/images/icons/arrow-right.svg" class="arrow-icon"></image>
+      </view>
+
+      <view class="nav-item" bindtap="navigateToAbout">
+        <view class="nav-icon-container gray">
+          <image src="/images/icons/info-circle.svg" class="nav-icon-image"></image>
+        </view>
+        <view class="nav-content">
+          <view class="nav-title">关于我们</view>
+          <view class="nav-desc">应用介绍和联系方式</view>
+        </view>
+        <image src="/images/icons/arrow-right.svg" class="arrow-icon"></image>
+      </view>
+
+      <view class="nav-item" bindtap="navigateToFeedback">
+        <view class="nav-icon-container gray">
+          <image src="/images/icons/question-circle.svg" class="nav-icon-image"></image>
+        </view>
+        <view class="nav-content">
+          <view class="nav-title">反馈中心</view>
+          <view class="nav-desc">提交反馈和查看反馈记录</view>
+        </view>
+        <image src="/images/icons/arrow-right.svg" class="arrow-icon"></image>
+      </view>
+    </view>
+
+    <!-- 退出登录按钮 -->
+    <button class="logout-btn" bindtap="logout">
+      <image src="/images/icons/sign-out.svg" class="logout-icon"></image>
+      退出登录
+    </button>
+  </view>
+</view>

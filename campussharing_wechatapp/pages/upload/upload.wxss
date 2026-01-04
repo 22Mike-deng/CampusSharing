@@ -1,0 +1,579 @@
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 表单项样式 */
+.form-item {
+  background-color: #fff;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  border-radius: 8rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 表单标签 */
+.form-label {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+  display: block;
+  color: #333;
+}
+
+/* 必填标识 */
+.form-label.required::after {
+  content: '*';
+  color: #ff4d4f;
+  margin-left: 8rpx;
+}
+
+/* 输入框样式 */
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: #1890ff;
+  outline: none;
+}
+
+/* 文本域样式 */
+.form-textarea {
+  width: 100%;
+  height: 160rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  resize: none;
+}
+
+.form-textarea:focus {
+  border-color: #1890ff;
+  outline: none;
+}
+
+/* 字数统计 */
+.word-count {
+  font-size: 24rpx;
+  color: #999;
+  text-align: right;
+  margin-top: 8rpx;
+}
+
+/* 上传区域 */
+.upload-area {
+  width: 100%;
+  height: 200rpx;
+  border: 2rpx dashed #e8e8e8;
+  border-radius: 8rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fafafa;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 封面上传区域 */
+.cover-upload-area {
+  width: 100%;
+  height: 300rpx;
+  border: 2rpx dashed #e8e8e8;
+  border-radius: 8rpx;
+  position: relative;
+  background-color: #fafafa;
+  overflow: hidden;
+}
+
+/* 封面预览 */
+.cover-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 封面上传提示 */
+.cover-upload-hint {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.cover-upload-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.cover-upload-desc {
+  font-size: 22rpx;
+  color: #bbb;
+  text-align: center;
+  padding: 0 40rpx;
+  line-height: 32rpx;
+}
+
+/* 封面删除按钮 */
+.cover-delete-btn {
+  position: absolute;
+  top: 10rpx;
+  right: 10rpx;
+  width: 50rpx;
+  height: 50rpx;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* 文件信息 */
+.file-info {
+  margin-top: 20rpx;
+  padding: 20rpx;
+  background-color: #fafafa;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+
+.file-name {
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  color: #333;
+}
+
+.file-type, .file-size {
+  margin-bottom: 5rpx;
+  color: #666;
+}
+
+/* 分类选择器 */
+.category-select {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background-color: #fff;
+}
+
+.category-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.category-arrow {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 分类选择模态框 */
+.category-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  border-radius: 16rpx;
+  width: 90%;
+  max-width: 680rpx;
+  height: 70vh;
+  z-index: 1000;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 模态框头部 */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  border-bottom: 2rpx solid #e8e8e8;
+  background-color: #fff;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-close:active {
+  color: #666;
+}
+
+/* 分类容器，左右布局 */
+.category-container {
+  display: flex;
+  height: calc(100% - 90rpx);
+  overflow: hidden;
+}
+
+/* 父分类滚动区域 */
+.parent-category-scroll {
+  width: 200rpx;
+  height: 100%;
+  border-right: 2rpx solid #e8e8e8;
+  overflow-y: auto;
+  background-color: #f5f5f5;
+}
+
+/* 子分类滚动区域 */
+.child-category-scroll {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  background-color: #fff;
+}
+
+/* 分类项样式 */
+.category-item {
+  padding: 28rpx 24rpx;
+  font-size: 28rpx;
+  color: #333;
+  background-color: transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* 父分类项特殊样式 */
+.parent-category-scroll .category-item {
+  background-color: #f5f5f5;
+  border-left: 8rpx solid transparent;
+}
+
+/* 子分类项特殊样式 */
+.child-category-scroll .category-item {
+  background-color: #fff;
+  padding: 28rpx 32rpx;
+}
+
+/* 分类项选中状态 */
+.category-item.active {
+  background-color: #e6f7ff !important;
+  color: #1890ff !important;
+  font-weight: bold;
+}
+
+/* 父分类项选中状态 */
+.parent-category-scroll .category-item.active {
+  background-color: #fff !important;
+  color: #1890ff !important;
+  border-left: 8rpx solid #1890ff;
+  font-weight: bold;
+  box-shadow: 0 2rpx 8rpx rgba(24, 144, 255, 0.15);
+}
+
+/* 子分类项选中状态 */
+.child-category-scroll .category-item.active {
+  background-color: #e6f7ff !important;
+  color: #1890ff !important;
+  font-weight: bold;
+}
+
+/* 分类项点击效果 */
+.category-item:active {
+  opacity: 0.7;
+}
+
+/* 没有子分类时的提示 */
+.no-child-category {
+  padding: 80rpx 40rpx;
+  text-align: center;
+  color: #999;
+  font-size: 26rpx;
+  background-color: #fff;
+}
+
+/* 滚动条样式优化 */
+.parent-category-scroll::-webkit-scrollbar,
+.child-category-scroll::-webkit-scrollbar {
+  width: 6rpx;
+  height: 6rpx;
+}
+
+.parent-category-scroll::-webkit-scrollbar-track,
+.child-category-scroll::-webkit-scrollbar-track {
+  background-color: #f5f5f5;
+}
+
+.parent-category-scroll::-webkit-scrollbar-thumb,
+.child-category-scroll::-webkit-scrollbar-thumb {
+  background-color: #ddd;
+  border-radius: 3rpx;
+}
+
+.parent-category-scroll::-webkit-scrollbar-thumb:hover,
+.child-category-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #ccc;
+}
+
+/* 表单选择器（兼容原有样式） */
+.form-picker {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 开关容器 */
+.switch-container {
+  display: flex;
+  align-items: center;
+}
+
+.form-switch {
+  margin-right: 20rpx;
+}
+
+.switch-desc {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 标签容器 */
+.tag-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+/* 标签项 */
+.tag-item {
+  display: flex;
+  align-items: center;
+  background-color: #e6f7ff;
+  color: #1890ff;
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+}
+
+.tag-text {
+  margin-right: 8rpx;
+}
+
+.tag-delete {
+  font-size: 32rpx;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 添加标签按钮 */
+.tag-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  color: #666;
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  cursor: pointer;
+}
+
+/* 表单按钮 */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40rpx;
+  padding: 0 20rpx;
+}
+
+.btn-cancel, .btn-submit {
+  width: 350rpx;
+  height: 80rpx;
+  font-size: 28rpx;
+  border-radius: 8rpx;
+}
+
+.btn-cancel {
+  background-color: #fff;
+  color: #666;
+  border: 2rpx solid #e8e8e8;
+}
+
+.btn-submit {
+  background-color: #1890ff;
+  color: #fff;
+  border: none;
+}
+
+.btn-submit:disabled {
+  background-color: #d9d9d9;
+  color: #fff;
+}
+
+/* 模态框遮罩 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* 标签模态框 */
+.tag-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border-radius: 20rpx 20rpx 0 0;
+  padding: 20rpx;
+  z-index: 1000;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* 模态框头部 */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #e8e8e8;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  cursor: pointer;
+}
+
+/* 模态框搜索 */
+.modal-search {
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #e8e8e8;
+}
+
+.search-input {
+  width: 100%;
+  height: 70rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 35rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+/* 模态框分组 */
+.modal-section {
+  margin-top: 30rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+  color: #333;
+}
+
+/* 标签列表 */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+/* 标签选项 */
+.tag-option {
+  padding: 12rpx 24rpx;
+  background-color: #f0f0f0;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 新建标签选项 */
+.add-new-tag {
+  background-color: #e6f7ff;
+  color: #1890ff;
+}
+
+/* 显示更多标签选项 */
+.show-more-tags {
+  background-color: #e6f7ff;
+  color: #1890ff;
+}
+
+/* 标签选项选中状态 */
+.tag-option.selected {
+  background-color: #1890ff !important;
+  color: #fff !important;
+  position: relative;
+}
+
+/* 标签选项选中状态的:active样式，确保点击时选中状态仍然可见 */
+.tag-option.selected:active {
+  background-color: #1890ff !important;
+  color: #fff !important;
+}
+
+/* 标签选中图标 */
+.tag-selected-icon {
+  margin-left: 8rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.show-more-tags:active {
+  background-color: #bae7ff;
+}

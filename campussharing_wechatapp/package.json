@@ -1,0 +1,14 @@
+{
+  "name": "campussharing_wechatapp",
+  "version": "1.0.0",
+  "description": "校园资料分享微信小程序",
+  "main": "app.js",
+  "scripts": {
+    "dev": "C:\\Progra~2\\Tencent\\微信web开发者工具\\cli.bat --auto-launch",
+    "build": "wechat-devtools --build"
+  },
+  "dependencies": {
+    "miniprogram-api-promise": "^1.0.4"
+  },
+  "devDependencies": {}
+}

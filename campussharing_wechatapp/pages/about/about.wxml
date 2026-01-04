@@ -1,0 +1,104 @@
+<!--pages/about/about.wxml-->
+<view class="about-container">
+  <!-- 头部区域 -->
+  <view class="header-section">
+    <view class="app-logo">
+      <image src="/images/app-logo.png" mode="aspectFit"></image>
+    </view>
+    <view class="app-info">
+      <view class="app-name">{{appName}}</view>
+      <view class="app-version">版本 {{version}}</view>
+    </view>
+  </view>
+
+  <!-- 简介区域 -->
+  <view class="section">
+    <view class="section-title">小程序简介</view>
+    <view class="section-content">
+      <text>校园共享平台是一款专为校园学生打造的资源共享应用，旨在促进校园内学习资源的高效流转和共享。
+      
+      我们致力于构建一个安全、便捷、高效的校园资源共享生态，让每一份学习资料都能发挥最大价值，帮助更多同学获取所需资源，共同进步。</text>
+    </view>
+  </view>
+
+  <!-- 功能介绍区域 -->
+  <view class="section">
+    <view class="section-title">功能介绍</view>
+    <view class="feature-list">
+      <view class="feature-item">
+        <view class="feature-icon">
+          <image src="/images/icons/upload.svg" mode="aspectFit"></image>
+        </view>
+        <view class="feature-content">
+          <view class="feature-title">资源上传</view>
+          <view class="feature-desc">支持多种格式的学习资料上传，包括文档、图片、视频等</view>
+        </view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">
+          <image src="/images/icons/search.svg" mode="aspectFit"></image>
+        </view>
+        <view class="feature-content">
+          <view class="feature-title">资源搜索</view>
+          <view class="feature-desc">智能搜索功能，快速找到你需要的学习资料</view>
+        </view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">
+          <image src="/images/icons/download.svg" mode="aspectFit"></image>
+        </view>
+        <view class="feature-content">
+          <view class="feature-title">资源下载</view>
+          <view class="feature-desc">一键下载所需资料，支持断点续传</view>
+        </view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">
+          <image src="/images/icons/favorite.svg" mode="aspectFit"></image>
+        </view>
+        <view class="feature-content">
+          <view class="feature-title">资源收藏</view>
+          <view class="feature-desc">收藏喜欢的资料，方便以后查看和使用</view>
+        </view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">
+          <image src="/images/icons/comment.svg" mode="aspectFit"></image>
+        </view>
+        <view class="feature-content">
+          <view class="feature-title">评论互动</view>
+          <view class="feature-desc">对资料进行评论和回复，与其他用户交流学习心得</view>
+        </view>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">
+          <image src="/images/icons/feedback.svg" mode="aspectFit"></image>
+        </view>
+        <view class="feature-content">
+          <view class="feature-title">反馈中心</view>
+          <view class="feature-desc">提交反馈和建议，帮助我们不断改进产品</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系我们区域 -->
+  <view class="section">
+    <view class="section-title">联系我们</view>
+    <view class="contact-info">
+      <view class="contact-item">
+        <text class="contact-label">开发者：</text>
+        <text class="contact-value">dzh</text>
+      </view>
+      <view class="contact-item">
+        <text class="contact-label">邮箱：</text>
+        <text class="contact-value">2644073630@qq.com</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部版权信息 -->
+  <view class="footer">
+    <text class="copyright">© 2025 {{appName}}. All rights reserved.</text>
+  </view>
+</view>

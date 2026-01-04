@@ -1,0 +1,124 @@
+<!--pages/feedback/feedback.wxml-->
+<view class="feedback-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="header-title">反馈中心</view>
+  </view>
+
+  <!-- 反馈表单 -->
+  <view class="feedback-form-card">
+    <view class="form-title">提交反馈</view>
+    
+    <!-- 反馈内容 -->
+    <view class="form-item">
+      <view class="item-label required">反馈内容</view>
+      <textarea 
+        class="textarea" 
+        placeholder="请输入您的反馈内容" 
+        placeholder-class="placeholder" 
+        bindinput="onContentInput"
+        value="{{feedbackContent}}"
+        maxlength="500"
+        auto-height
+        show-confirm-bar="false"
+      ></textarea>
+    </view>
+    
+    <!-- 联系方式 -->
+    <view class="form-item">
+      <view class="item-label">联系方式</view>
+      <input 
+        class="input" 
+        placeholder="请输入您的邮箱或电话，方便我们联系您" 
+        placeholder-class="placeholder" 
+        bindinput="onContactInput"
+        value="{{contactInfo}}"
+        maxlength="50"
+      ></input>
+    </view>
+    
+    <!-- 提交按钮 -->
+    <button 
+      class="submit-btn" 
+      bindtap="submitFeedback" 
+      disabled="{{submitting}}"
+    >
+      {{submitting ? '提交中...' : '提交反馈'}}
+    </button>
+  </view>
+
+  <!-- 反馈记录 -->
+  <view class="feedback-records-card">
+    <view class="records-title">我的反馈记录</view>
+    
+    <!-- 记录列表 -->
+    <view class="records-list" wx:if="{{feedbackList.length > 0}}">
+      <view 
+        class="record-item" 
+        wx:for="{{feedbackList}}" 
+        wx:key="id" 
+        bindtap="showFeedbackDetail" 
+        data-index="{{index}}"
+      >
+        <view class="record-header">
+          <view class="record-id">反馈ID：{{item.id}}</view>
+          <view class="record-status" wx:if="{{item.status === 0}}">待处理</view>
+          <view class="record-status processed" wx:if="{{item.status === 1}}">已处理</view>
+          <view class="record-status replied" wx:if="{{item.status === 2}}">已回复</view>
+        </view>
+        <view class="record-content">{{item.content}}</view>
+        <view class="record-time">{{item.createTime}}</view>
+      </view>
+    </view>
+    
+    <!-- 空记录提示 -->
+    <view class="empty-records" wx:if="{{feedbackList.length === 0}}">
+      <image src="/images/icons/empty.svg" class="empty-icon"></image>
+      <view class="empty-text">暂无反馈记录</view>
+    </view>
+  </view>
+
+  <!-- 反馈详情弹窗 -->
+  <view class="modal-overlay" wx:if="{{showDetailModal}}" bindtap="hideFeedbackDetail"></view>
+  <view class="detail-modal" wx:if="{{showDetailModal}}">
+    <view class="modal-header">
+      <view class="modal-title">反馈详情</view>
+      <view class="modal-close" bindtap="hideFeedbackDetail">×</view>
+    </view>
+    <view class="modal-content">
+      <view class="detail-item">
+        <view class="detail-label">反馈ID</view>
+        <view class="detail-value">{{currentFeedback.id}}</view>
+      </view>
+      <view class="detail-item">
+        <view class="detail-label">反馈内容</view>
+        <view class="detail-value content">{{currentFeedback.content}}</view>
+      </view>
+      <view class="detail-item">
+        <view class="detail-label">联系方式</view>
+        <view class="detail-value">{{currentFeedback.contactInfo}}</view>
+      </view>
+      <view class="detail-item">
+        <view class="detail-label">反馈时间</view>
+        <view class="detail-value">{{currentFeedback.createTime}}</view>
+      </view>
+      <view class="detail-item">
+        <view class="detail-label">处理状态</view>
+        <view class="detail-value status" wx:if="{{currentFeedback.status === 0}}">待处理</view>
+        <view class="detail-value status processed" wx:if="{{currentFeedback.status === 1}}">已处理</view>
+        <view class="detail-value status replied" wx:if="{{currentFeedback.status === 2}}">已回复</view>
+      </view>
+      <view class="detail-item" wx:if="{{currentFeedback.handleResult}}">
+        <view class="detail-label">处理结果</view>
+        <view class="detail-value result">{{currentFeedback.handleResult}}</view>
+      </view>
+      <view class="detail-item" wx:if="{{currentFeedback.handleTime}}">
+        <view class="detail-label">处理时间</view>
+        <view class="detail-value">{{currentFeedback.handleTime}}</view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="close-btn" bindtap="hideFeedbackDetail">关闭</button>
+    </view>
+  </view>
+</view>

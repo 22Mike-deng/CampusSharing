@@ -1,0 +1,141 @@
+server:
+  port: 8080
+
+localFileUrl: H:/MyFile
+mappingFileUrl: /static/
+hostFileUrl: http://localhost:8080/static/
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/campussharing?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: Asd2644
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password:
+    connect-timeout: 10s
+    lettuce:
+      pool:
+        max-active: 8  # 最大连接数
+        max-wait: 200s  # 最大等待时间
+        max-idle: 8    # 最大空闲连接数
+        min-idle: 0    # 最小空闲连接数
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 5GB      # 单个文件最大大小
+      max-request-size: 5GB   # 整个请求最大大小
+
+  mvc:
+    static-path-pattern: /static/**
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+    encoding: utf-8
+    servlet:
+      content-type: text/html
+    mode: HTML5
+
+
+  mybatis-plus:
+    global-config:
+      db-config:
+        id-type: auto
+        field-strategy: not_empty
+        #是否开启驼峰命名转换
+        column-underline: true
+
+        #逻辑删除配置
+        logic-delete-value: 0
+        logic-not-delete-value: 1
+        db-type: mysql
+      refresh: false
+    configuration:
+      map-underscore-to-camel-case: true
+      cache-enabled: false
+      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    mapper-locations: classpath:/mapper/*.xml
+
+  # 邮箱服务配置
+  mail:
+    # SMTP服务器地址
+    host: smtp.163.com
+    # SMTP服务器端口
+    port: 465
+    # 发送邮件的邮箱地址
+    username: d13620537612@163.com
+    # 邮箱授权码，不是登录密码
+    password: UMy7HaMLywcYP7bm
+    # 邮件发送者昵称
+    from: d13620537612@163.com
+    # 协议（smtps）
+    protocol: smtps
+    # 是否启用SSL
+    ssl:
+      enable: true
+    # 编码格式
+    default-encoding: UTF-8
+    # 连接超时时间
+    connection-timeout: 5000
+    # 邮件发送超时时间
+    timeout: 3000
+    # 写超时时间
+    write-timeout: 3000
+
+
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+  params: count=countSql
+
+# 文件上传配置
+file:
+  upload:
+    # 文件上传根路径
+    path: ./src/main/resources/image/upload
+    # 头像上传路径
+    avatar-path: ./src/main/resources/image/upload/avatar
+    # 文档上传路径
+    document-path: ./src/main/resources/image/upload/document
+    # 最大文件大小（字节）
+    max-size: 5368709120  # 5GB
+    # 文件访问域名
+    domain: http://localhost:8080/image/upload
+
+# 微信小程序配置
+wechat:
+  appid: wx14bd841769ed4f41  
+  # 实际的微信小程序AppID
+  secret: e35bef289ea96f0ca06b93c803838990  
+  # 实际的微信小程序AppSecret
+
+logging:
+  file:
+    #定义当前日志的文件名 --包含输出的路径和名称
+    name: syslog/logs/dzhapp.log
+
+  #每一天生成一个log文件，以日期作为文件名进行归档
+  #  pattern:  #输出日志格式
+  #    file: _%d{yyyy-MM-dd HH-mm-ss} -- [%thread] --%-5level -- % logger{50} --%msg% n
+
+
+  level.root: warn  #只记录等级及以上的日志输出
+  rollingpolicy:  #实现每一天以日期为文件名，保留30天
+    max-file-size: 10MB #单个文件最大容量
+    max-history: 30 #最多保留30天
+    clean-history-on-start: ture #启动定时清除日志
+    file-name-pattern: logs/app .%d{yyyy-MM-dd}.%i.log #归档文件命名格式
+
+  jpa: # JPA相关日志级别
+    hibernate:
+      ddl-auto: update # 自动更新数据库结构
+    show-sql: true   # 显示SQL语句
+    properties:
+      hibernate:
+        format_sql: true  # 格式化SQL语句

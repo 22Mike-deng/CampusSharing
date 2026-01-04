@@ -1,0 +1,183 @@
+<view class="container">
+  <form bindsubmit="onSubmit" bindreset="onReset">
+    <!-- 标题 -->
+    <view class="form-item">
+      <view class="form-label required">标题</view>
+      <input class="form-input" name="title" placeholder="请输入资料标题（最多50字）" bindinput="onTitleInput" maxlength="50" value="{{title}}"></input>
+      <view class="word-count">{{titleLength}}/50</view>
+    </view>
+
+    <!-- 内容描述 -->
+    <view class="form-item">
+      <view class="form-label">内容</view>
+      <textarea class="form-textarea" name="description" placeholder="请输入资料描述（选填，最多1000字）" bindinput="onDescriptionInput" maxlength="1000" value="{{description}}"></textarea>
+      <view class="word-count">{{descriptionLength}}/1000</view>
+    </view>
+
+    <!-- 上传封面 -->
+    <view class="form-item">
+      <view class="form-label">上传封面</view>
+      <view class="cover-upload-area" bindtap="chooseCover">
+        <!-- 封面预览 -->
+        <image wx:if="{{coverInfo.tempFilePath}}" class="cover-preview" src="{{coverInfo.tempFilePath}}" mode="aspectFill" catchtap="previewCover"></image>
+        <!-- 上传提示 -->
+        <view wx:else class="cover-upload-hint">
+          <text class="cover-upload-text">+ 点击上传封面（可选）</text>
+          <text class="cover-upload-desc">建议上传3:2比例的图片，大小不超过2MB</text>
+        </view>
+        <!-- 删除封面按钮 -->
+        <view wx:if="{{coverInfo.tempFilePath}}" class="cover-delete-btn" catchtap="deleteCover">×</view>
+      </view>
+    </view>
+
+    <!-- 上传文件 -->
+    <view class="form-item">
+      <view class="form-label required">上传文件(如上传多个文件请压缩后再上传)</view>
+      <view class="upload-area" bindtap="chooseFile">
+        <text class="upload-text">+ 点击上传/替换上传文件</text>
+      </view>
+      
+      <!-- 文件信息 -->
+      <view class="file-info" wx:if="{{fileInfo.fileName}}">
+        <view class="file-name">{{fileInfo.fileName}}</view>
+        <view class="file-type">文件类型：{{fileInfo.fileType || '未识别'}}</view>
+        <view class="file-size">文件大小：{{fileInfo.fileSize}}B</view>
+      </view>
+    </view>
+
+    <!-- 分类选择 -->
+    <view class="form-item">
+      <view class="form-label required">分类</view>
+      <view class="category-select" bindtap="showCategoryModal">
+        <view class="category-text">
+          {{selectedChildCategory ? selectedChildCategory.name : '请选择分类'}}
+        </view>
+        <view class="category-arrow">▼</view>
+      </view>
+    </view>
+    
+    <!-- 分类选择模态框 -->
+    <view class="modal-overlay" wx:if="{{showCategoryModal}}" bindtap="hideCategoryModal"></view>
+    <view class="category-modal" wx:if="{{showCategoryModal}}">
+      <view class="modal-header">
+        <text class="modal-title">选择分类</text>
+        <text class="modal-close" bindtap="hideCategoryModal">×</text>
+      </view>
+      <view class="category-container">
+        <!-- 左侧父分类滚动区域 -->
+        <scroll-view class="parent-category-scroll" scroll-y>
+          <view 
+            class="category-item {{selectedParentCategory && selectedParentCategory.id === item.id ? 'active' : ''}}" 
+            wx:for="{{parentCategories}}" 
+            wx:key="id" 
+            bindtap="selectParentCategory" 
+            data-category="{{item}}"
+          >
+            {{item.name}}
+          </view>
+        </scroll-view>
+        <!-- 右侧子分类滚动区域 -->
+        <scroll-view class="child-category-scroll" scroll-y>
+          <view 
+            class="category-item {{selectedChildCategory && selectedChildCategory.id === item.id ? 'active' : ''}}" 
+            wx:for="{{currentChildCategories}}" 
+            wx:key="id" 
+            bindtap="selectChildCategory" 
+            data-category="{{item}}"
+          >
+            {{item.name}}
+          </view>
+          <view wx:if="{{currentChildCategories.length === 0}}" class="no-child-category">
+            暂无子分类
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- 是否公开 -->
+    <view class="form-item">
+      <view class="form-label">是否公开</view>
+      <view class="switch-container">
+        <switch class="form-switch" checked="{{isPublic}}" bindchange="onPublicChange"></switch>
+        <text class="switch-desc">公开后所有用户可查看，私密仅自己可见</text>
+      </view>
+    </view>
+
+    <!-- 标签 -->
+    <view class="form-item">
+      <view class="form-label">标签</view>
+      <view class="tag-container">
+        <view class="tag-item" wx:for="{{selectedTags}}" wx:key="id">
+          <text class="tag-text">{{item.name}}</text>
+          <text class="tag-delete" bindtap="removeTag" data-index="{{index}}">×</text>
+        </view>
+        <view class="tag-add" bindtap="showTagModal">+ 添加标签</view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="form-actions">
+      <button class="btn-cancel" form-type="reset">取消/重置</button>
+      <button class="btn-submit" type="primary" form-type="submit" disabled="{{!canSubmit}}">{{isEditMode ? '保存' : '上传'}}</button>
+    </view>
+
+    <!-- <view class="form-item" style="margin-top: 10px;">
+      <view style="text-align: center; font-size: small;">审核时间是9:00~18:00，请耐心等候~</view>
+    </view> -->
+
+  </form>
+
+  <!-- 标签选择弹窗 -->
+  <view class="modal-overlay" wx:if="{{showTagModalFlag}}" bindtap="hideTagModal"></view>
+  <view class="tag-modal" wx:if="{{showTagModalFlag}}" catchtap="">
+    <view class="modal-header">
+      <text class="modal-title">添加标签</text>
+      <text class="modal-close" bindtap="hideTagModal">×</text>
+    </view>
+    
+    <!-- 标签搜索 -->
+    <view class="modal-search">
+      <input class="search-input" placeholder="搜索标签或输入要创建标签点击下方创建新标签" bindinput="onTagSearch"></input>
+      <view class="tag-option add-new-tag" wx:if="searchKeyword && !isTagExists(searchKeyword)" bindtap="addNewTag">
+          <text class="tag-option-text">+ 创建新标签：{{searchKeyword}}</text>
+        </view>
+    </view>
+    
+    <!-- 用户已有标签 -->
+    <view class="modal-section" wx:if="userTags.length > 0">
+      <view class="section-title">已选标签</view>
+      <view class="tag-container">
+        <view class="tag-item" wx:for="{{selectedTags}}" wx:key="id">
+            <text class="tag-text">{{item.name}}</text>
+            <text class="tag-delete" bindtap="removeTag" data-index="{{index}}">×</text>
+        </view>
+      </view>
+      <view class="section-title">我的标签</view>
+      <view class="tag-list">
+        <view class="tag-option {{selectedTagIds.indexOf(item.id) > -1 ? 'selected' : ''}}" wx:for="{{userTags}}" wx:key="id" wx:if="{{index < showMaxTags}}" bindtap="selectTag" data-tag="{{item}}">
+          <text class="tag-option-text">{{item.name}}</text>
+          <text class="tag-selected-icon" wx:if="{{selectedTagIds.indexOf(item.id) > -1}}">✓</text>
+        </view>
+    
+      </view>
+      <!-- 显示更多按钮 -->
+      <view class="show-more-btn" wx:if="{{userTags.length > showMaxTags && !searchKeyword}}" bindtap="showMoreTags">
+        <text>显示更多</text>
+      </view>
+    </view>
+    
+    <!-- 搜索结果标签（仅在有搜索关键词时显示） -->
+    <view class="modal-section" wx:if="searchKeyword">
+      <view class="section-title">搜索结果</view>
+      <view class="tag-list">
+        <view class="tag-option {{selectedTagIds.indexOf(item.id) > -1 ? 'selected' : ''}}" wx:for="{{filteredTags}}" wx:key="id" wx:if="{{index < showMaxTags}}" bindtap="selectTag" data-tag="{{item}}">
+          <text class="tag-option-text">{{item.name}}</text>
+        </view>
+      </view>
+      <!-- 显示更多按钮 -->
+      <view class="show-more-btn" wx:if="{{filteredTags.length > showMaxTags}}" bindtap="showMoreTags">
+        <text>显示更多</text>
+      </view>
+    </view>
+  </view>
+</view>

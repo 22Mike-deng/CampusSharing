@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.my.campussharing.mapper.CommentMapper">
+
+    <resultMap id="BaseResultMap" type="com.my.campussharing.domain.Comment">
+            <id property="id" column="id" />
+            <result property="material_id" column="material_id" />
+            <result property="user_id" column="user_id" />
+            <result property="content" column="content" />
+            <result property="create_time" column="create_time" />
+            <result property="parent_id" column="parent_id" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,material_id,user_id,content,create_time,parent_id
+    </sql>
+</mapper>

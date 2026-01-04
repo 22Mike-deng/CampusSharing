@@ -1,0 +1,152 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <!-- 顶部Logo区域 -->
+  <view class="header">
+    <image class="logo" src="/images/logo-blue.png" mode="aspectFit"></image>
+    <text class="app-name">校园资料分享</text>
+    <text class="app-desc">知识共享，学习互助</text>
+  </view>
+  
+    <!-- 微信登录区域 -->
+  <view class="login-content">
+      <!-- 微信登录区域 -->
+      <view wx:if="{{loginType === 'wechat'}}">
+        <button class="wechat-login-btn" bindtap="wechatLogin">
+          <text>微信授权登录</text>
+        </button>
+        
+        <view class="other-options">
+          <text class="divider">或</text>
+          <view class="action-buttons">
+            <button class="action-btn" bindtap="switchToAccountLogin">账号登录</button>
+            <button class="action-btn" bindtap="switchToRegister">注册账号</button>
+          </view>
+        </view>
+      </view>
+
+      <!-- 微信自动注册表单 -->
+      <view wx:if="{{loginType === 'wechatRegister'}}" class="form-container">
+        <view class="form-title">设置您的账号密码</view>
+        <view class="form-item">
+          <input class="form-input" placeholder="请输入密码" password type="text" data-form="wechatRegister" data-field="password" bindinput="onInputChange"></input>
+        </view>
+        <view class="form-item">
+          <input class="form-input" placeholder="请确认密码" password type="text" data-form="wechatRegister" data-field="confirmPassword" bindinput="onInputChange"></input>
+        </view>
+        <button class="login-btn" bindtap="wechatRegister">{{loading ? '注册中...' : '完成注册'}}</button>
+        <view class="form-footer">
+          <view class="link-text" bindtap="switchToWechatLogin">返回</view>
+        </view>
+      </view>
+
+      <!-- 登录表单 -->
+      <view wx:if="{{loginType === 'toLogin'}}" class="form-container">
+        <view class="form-item">
+        <input class="form-input" placeholder="请输入账号" data-form="toLogin" data-field="username" bindinput="onInputChange"></input>
+        </view>
+        <view class="form-item">
+          <input class="form-input" placeholder="请输入密码" password type="text" data-form="toLogin" data-field="password" bindinput="onInputChange"></input>
+        </view>
+        <view class="form-item captcha-item">
+          <input class="form-input captcha-input" placeholder="请输入验证码" data-form="toLogin" data-field="captcha" bindinput="onInputChange"></input>
+          <view class="captcha-display" bindtap="generateCaptcha">{{captchaText}}</view>
+        </view>
+        <!-- 忘记密码链接 -->
+        <view class="forgot-password" bindtap="showForgotPasswordModal">忘记密码？</view>
+        <button class="login-btn" bindtap="usernameLogin">{{loading ? '登录中...' : '登录'}}</button>
+        <view class="form-footer">
+          <view class="link-text" bindtap="switchToRegister">注册账号</view>
+          <view class="link-text" bindtap="switchToWechatLogin">返回</view>
+        </view>
+      </view>
+      
+      <!-- 忘记密码弹窗 -->
+      <view class="modal-overlay" wx:if="{{showForgotPasswordModal}}">
+        <view class="modal-content">
+          <view class="modal-header">
+            <text class="modal-title">忘记密码</text>
+            <text class="modal-close" bindtap="hideForgotPasswordModal">×</text>
+          </view>
+          <view class="modal-body">
+            <view class="form-item">
+              <input class="form-input" placeholder="请输入账号" data-form="forgotPassword" data-field="username" bindinput="onInputChange"></input>
+            </view>
+            <view class="form-item">
+              <input class="form-input" placeholder="请输入邮箱" data-form="forgotPassword" data-field="email" bindinput="onInputChange"></input>
+            </view>
+            <view class="form-item captcha-item">
+              <input class="form-input captcha-input" placeholder="请输入验证码" data-form="forgotPassword" data-field="code" bindinput="onInputChange"></input>
+              <button class="captcha-btn" bindtap="sendForgotPasswordCode" disabled="{{isCountingDown}}" data-form="forgotPassword" style="width: 240rpx; font-size: 24rpx;">{{isCountingDown ? countdown + 's后重新获取' : '获取验证码'}}</button>
+            </view>
+            <view class="form-item">
+              <input class="form-input" placeholder="请输入新密码" password type="text" data-form="forgotPassword" data-field="newPassword" bindinput="onInputChange"></input>
+            </view>
+          </view>
+          <view class="modal-footer">
+            <button class="btn btn-cancel" bindtap="hideForgotPasswordModal">取消</button>
+            <button class="btn btn-submit" bindtap="resetPassword" disabled="{{loading}}">{{loading ? '修改中...' : '确定修改'}}</button>
+          </view>
+        </view>
+      </view>
+
+      <!-- 注册表单 -->
+      <view wx:if="{{loginType === 'toRegister'}}" class="form-container">
+        <view class="form-item">
+        <input class="form-input" placeholder="请输入账号" data-form="toRegister" data-field="username" bindinput="onInputChange"></input>
+        </view>
+        <view class="form-item">
+          <input class="form-input" placeholder="请输入邮箱" data-form="toRegister" data-field="email" bindinput="onInputChange"></input>
+        </view>
+        <view class="form-item">
+          <input class="form-input" placeholder="请输入密码" password type="text" data-form="toRegister" data-field="password" bindinput="onInputChange"></input>
+        </view>
+        <view class="form-item">
+          <input class="form-input" placeholder="请确认密码" password type="text" data-form="toRegister" data-field="confirmPassword" bindinput="onInputChange"></input>
+        </view>
+        <view class="form-item captcha-item">
+          <input class="form-input captcha-input" placeholder="请输入验证码" data-form="toRegister" data-field="code" bindinput="onInputChange"></input>
+          <button class="captcha-btn" bindtap="sendEmailCode" disabled="{{isCountingDown}}">{{isCountingDown ? countdown + 's后重新获取' : '获取验证码'}}</button>
+        </view>
+        <button class="login-btn" bindtap="register">{{loading ? '注册中...' : '注册'}}</button>
+        <view class="form-footer">
+          <text class="link-text" bindtap="switchToAccountLogin">返回登录</text>
+        </view>
+      </view>
+  </view>
+  <text class="login-tip">登录即表示您同意<text class="link">《用户协议》</text>和<text class="link">《隐私政策》</text></text>
+  
+  <!-- 反馈链接 -->
+  <text class="feedback-link" bindtap="showFeedbackModal">账号/密码有问题？前往反馈。</text>
+  
+  <!-- 反馈弹窗 -->
+  <view class="feedback-modal" wx:if="{{showFeedbackModal}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">反馈问题</text>
+        <text class="modal-close" bindtap="hideFeedbackModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">账号</text>
+          <input class="form-input" placeholder="请输入您的账号" type="text" data-field="username" bindinput="onFeedbackInput" value="{{feedbackForm.username}}"></input>
+          <view class="auth-section">
+            <text class="tip">无法登录？</text>
+            <text class="auth-btn" bindtap="getWechatAccount">微信授权获取账号</text>
+          </view>
+        </view>
+        <view class="form-item">
+          <text class="label">反馈内容</text>
+          <textarea class="form-textarea" placeholder="请详细描述您遇到的问题" data-field="content" bindinput="onFeedbackInput"></textarea>
+        </view>
+        <view class="form-item">
+          <text class="label">联系方式</text>
+          <input class="form-input" placeholder="请留下您的联系方式（邮箱）" type="text" data-field="contactInfo" bindinput="onFeedbackInput"></input>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="btn btn-cancel" bindtap="hideFeedbackModal">取消</button>
+        <button class="btn btn-submit" bindtap="submitFeedback" disabled="{{submitting}}">{{submitting ? '提交中...' : '提交反馈'}}</button>
+      </view>
+    </view>
+  </view>
+</view>

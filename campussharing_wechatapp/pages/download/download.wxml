@@ -1,0 +1,79 @@
+<!--pages/download/download.wxml-->
+<!-- 加载状态 -->
+<view class="loading-container" wx:if="{{isLoading && downloadRecords.length === 0}}">
+  <van-loading type="spinner" color="#1989fa" size="30px" />
+  <text class="loading-text">加载中...</text>
+</view>
+
+<!-- 空状态 -->
+<view class="empty-container" wx:elif="{{!isLoading && downloadRecords.length === 0}}">
+  <image src="/images/empty-download.png" mode="aspectFit" class="empty-icon" />
+  <text class="empty-text">暂无下载记录</text>
+</view>
+
+<!-- 下载记录列表 -->
+<view class="download-list" wx:else>
+  <view class="download-item" wx:for="{{downloadRecords}}" wx:key="id" wx:for-item="record">
+    <!-- 资料封面 -->
+    <image 
+      class="material-cover" 
+      src="{{record.material.cover && record.material.cover.startsWith('http') ? record.material.cover : (baseUrl + record.material.cover)}}" 
+      mode="aspectFill" 
+      bindtap="navigateToMaterialDetail" 
+      data-materialid="{{record.material.id}}"
+    />
+    
+    <!-- 资料信息 -->
+    <view class="material-info">
+      <view class="material-header">
+        <text class="material-title" bindtap="navigateToMaterialDetail" data-materialid="{{record.material.id}}">{{record.material.title}}</text>
+        <text class="download-time">{{record.downloadTime}}</text>
+      </view>
+      
+      <view class="material-meta">
+        <text class="material-category">{{record.material.categoryName}}</text>
+        <text class="material-type">{{record.material.fileType}}</text>
+      </view>
+      
+      <!-- 下载进度条 -->
+      <view class="download-progress-container">
+        <view class="download-progress-bar">
+          <view class="download-progress-fill" style="width: {{downloadProgress[record.material.id] || 100}}"></view>
+        </view>
+        <text class="download-progress-text">{{downloadProgress[record.material.id] || 100}}%</text>
+      </view>
+      
+      <!-- 操作按钮 -->
+      <view class="action-buttons">
+        <button 
+          class="re-download-btn" 
+          size="mini" 
+          type="primary" 
+          bindtap="reDownloadMaterial" 
+          data-materialid="{{record.material.id}}"
+        >
+          重新下载
+        </button>
+        <button 
+          class="detail-btn" 
+          size="mini" 
+          bindtap="navigateToMaterialDetail" 
+          data-materialid="{{record.material.id}}"
+        >
+          查看详情
+        </button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMoreRecords}}">
+    <van-loading type="spinner" color="#1989fa" size="20px" wx:if="{{isLoading}}" />
+    <text class="load-more-text" wx:else>加载更多</text>
+  </view>
+  
+  <!-- 没有更多数据 -->
+  <view class="no-more" wx:else>
+    <text class="no-more-text">没有更多下载记录了</text>
+  </view>
+</view>

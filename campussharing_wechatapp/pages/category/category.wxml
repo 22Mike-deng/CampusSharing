@@ -1,0 +1,100 @@
+<view class="category-page">
+  <!-- 顶部搜索区域 -->
+  <view class="search-bar">
+    <input 
+      class="search-input"
+      placeholder="搜索资料标题/标签"
+      placeholder-class="search-placeholder"
+      value="{{searchValue}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+      bindconfirm="onSearch"
+    />
+    <button class="search-btn" style="width: 220rpx; border-radius: 45rpx; font-size: 28rpx; background-color: #86ee90f2; color: rgb(60, 58, 52);" bindtap="onSearch">搜索</button>
+  </view>
+
+  <!-- 主体区域：左侧分类 + 右侧资料列表 -->
+  <view class="main-container">
+    <!-- 左侧侧边分类区域（父子级折叠版） -->
+    <scroll-view 
+      class="category-sidebar" 
+      scroll-y 
+      style="height: 100%;"
+    >
+      <!-- 热门分类 -->
+      <view 
+        class="parent-category"
+        bindtap="handleHotClick"
+      >
+        <view class="parent-title {{isHotActive ? 'active' : ''}}">
+          <text>🔥 热门</text>
+        </view>
+      </view>
+      
+      <!-- 父级分类列表（数据驱动渲染） -->
+      <view 
+        class="parent-category"
+        wx:for="{{categoryList}}"
+        wx:key="id"
+        data-parent-id="{{item.id}}"
+        bindtap="handleParentClick"
+      >
+        <view class="parent-title {{item.isActive ? 'active' : ''}}">
+          <text>{{item.name}}</text>
+          <!-- 有子集才显示展开/折叠图标 -->
+          <icon 
+            wx:if="{{item.children && item.children.length > 0}}"
+            class="expand-icon" 
+            type="{{item.isExpanded ? 'down' : 'right'}}" 
+            size="16"
+          ></icon>
+        </view>
+
+        <!-- 子级分类列表 -->
+        <view class="child-category-list" wx:if="{{item.isExpanded}}">
+          <view 
+            class="child-category {{child.isActive ? 'active' : ''}}"
+            wx:for="{{item.children}}"
+            wx:for-item="child"
+            wx:key="id"
+            data-parent-id="{{item.id}}"
+            data-child-id="{{child.id}}"   
+            catchtap="handleChildClick"
+          >
+            {{child.name}}
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 右侧资料展示区域 -->
+    <!-- category.wxml 中修改右侧资料展示区域 -->
+    <scroll-view
+      class="resource-list"
+      scroll-y
+      style="height: 100%;"
+      bindscrolltolower="loadMore"
+    >
+      <!-- 资料项 -->
+      <view class="resource-item" wx:for="{{materials}}" wx:key="id" bindtap="onMaterialClick" data-material="{{item}}">
+        <image
+          class="resource-cover"
+          mode="aspectFill"
+          src="{{item.cover}}"
+          placeholder-class="cover-placeholder"
+        />
+        <view class="resource-info">
+          <view class="resource-title">{{item.title}}</view>
+          <view class="resource-meta">
+            <text>{{item.uploadTime}}</text>
+          </view>
+          <view class="resource-stats"><text>上传人：{{item.uploaderName}}</text></view>
+          <view class="resource-stats">
+            <text class="stats-item">浏览：{{item.viewCount}}</text>
+            <text class="stats-item">下载：{{item.downloadCount}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

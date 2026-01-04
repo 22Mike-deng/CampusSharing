@@ -1,0 +1,13 @@
+package com.my.campussharing.service;
+
+import com.my.campussharing.domain.Notification;
+import com.baomidou.mybatisplus.extension.service.IService;
+
+/**
+* @author 26440
+* @description 针对表【notification(通知表)】的数据库操作Service
+* @createDate 2025-11-11 20:23:35
+*/
+public interface NotificationService extends IService<Notification> {
+
+}

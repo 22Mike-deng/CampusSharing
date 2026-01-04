@@ -1,0 +1,111 @@
+<!--pages/index/index.wxml-->
+<view class="container" bindtap="onContainerTap">
+  <!-- 顶部搜索区域 -->
+  <view class="search-section">
+    <view class="search-box">
+      <input 
+        class="search-input" 
+        placeholder="搜索资料..." 
+        value="{{searchValue}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+        bindconfirm="onSearch"
+      />
+      <button class="search-btn" bindtap="onSearch" style="width: 124rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx">搜索</button>
+    </view>
+  </view>
+
+  <!-- 热门资料轮播 -->
+  <view class="hot-materials-section">
+    <view class="section-title">
+      <text>热门资料</text>
+    </view>
+    <swiper 
+      class="hot-swiper" 
+      autoplay="{{true}}" 
+      interval="3000" 
+      duration="500"
+      circular="{{true}}"
+    >
+      <block wx:for="{{hotMaterials}}" wx:key="id">
+        <swiper-item class="swiper-item" style="width: 660rpx; display: inline-block; box-sizing: border-box">
+          <view class="hot-material-card" bindtap="onMaterialClick" data-material="{{item}}" >
+            <image class="hot-material-cover" src="{{item.cover}}" mode="aspectFill"></image>
+            <view class="hot-material-info" >
+              <text class="hot-material-title">{{item.title}}</text>
+            </view>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+  </view>
+
+  <!-- 分类区域 -->
+<view class="category-section">
+  <view class="section-title">
+    <text>资料分类</text>
+  </view>
+  <view class="category-grid">
+    <block wx:for="{{categories}}" wx:key="id">
+      <view class="category-item {{currentCategory && currentCategory.id === item.id ? 'active' : ''}}" 
+            bindtap="onCategorySelect" 
+            data-category="{{item}}">
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </block>
+  </view>
+  
+  <!-- 子分类区域 -->
+  <view class="subcategory-section" wx:if="{{currentCategory && currentCategory.children && currentCategory.children.length > 0}}">
+    <view class="subcategory-grid">
+      <view class="subcategory-item {{!currentSubcategory ? 'active' : ''}}" 
+            bindtap="onSubcategorySelect" 
+            data-category="{{currentCategory}}" 
+            data-subcategory="{{null}}">
+        <text class="subcategory-name">全部</text>
+      </view>
+      <block wx:for="{{currentCategory.children}}" wx:key="id" wx:for-item="subitem">
+        <view class="subcategory-item {{currentSubcategory && currentSubcategory.id === subitem.id ? 'active' : ''}}" 
+              bindtap="onSubcategorySelect" 
+              data-category="{{currentCategory}}" 
+              data-subcategory="{{subitem}}">
+          <text class="subcategory-name">{{subitem.name}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>
+
+  <!-- 最新上传资料区域 -->
+  <view class="latest-materials-section" style="width: 98%; display: block; box-sizing: border-box">
+    <view class="section-title">
+      <text>最新上传</text>
+    </view>
+    <view class="materials-list">
+      <block wx:for="{{latestMaterials}}" wx:key="id">
+        <view class="material-item" bindtap="onMaterialClick" data-material="{{item}}" style="height: 180rpx; display: flex; box-sizing: border-box">
+          <image class="material-cover" src="{{item.cover}}" mode="aspectFill" style="height: 160rpx; display: block; box-sizing: border-box; width: 120rpx"></image>
+          <view class="material-info">
+            <text class="material-title">{{item.title}}</text>
+            <view class="material-meta">
+              <text class="material-uploader">{{item.uploaderName}}</text>
+              <text class="material-category">{{item.categoryName}}</text>
+            </view>
+            <view class="material-stats">
+              <text class="stat-item">下载 {{item.downloadCount}}</text>
+              <text class="stat-item">浏览 {{item.viewCount}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <text bindtap="loadMore">加载更多</text>
+    </view>
+    <view class="no-more" wx:else>
+      <text>没有更多资料了</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,166 @@
+/* pages/about/about.wxss */
+
+/* 全局样式 */
+page {
+  background-color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* 主容器 */
+.about-container {
+  padding: 20rpx;
+  background-color: #ffffff;
+  min-height: 100vh;
+}
+
+/* 头部区域 */
+.header-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 0;
+  border-bottom: 1rpx solid #e0e0e0;
+  margin-bottom: 30rpx;
+}
+
+.app-logo {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 20rpx;
+  background-color: #f0f0f0;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-logo image {
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.app-info {
+  text-align: center;
+}
+
+.app-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.app-version {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 各部分通用样式 */
+.section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+  padding-left: 20rpx;
+  border-left: 6rpx solid #07c160;
+}
+
+/* 简介内容样式 */
+.section-content {
+  font-size: 28rpx;
+  color: #666666;
+  line-height: 48rpx;
+  padding: 0 20rpx;
+  text-align: justify;
+}
+
+/* 功能列表样式 */
+.feature-list {
+  padding: 0 20rpx;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.feature-item:last-child {
+  border-bottom: none;
+}
+
+.feature-icon {
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #f0f8ff;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.feature-icon image {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.feature-content {
+  flex: 1;
+}
+
+.feature-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.feature-desc {
+  font-size: 24rpx;
+  color: #666666;
+  line-height: 36rpx;
+}
+
+/* 联系我们样式 */
+.contact-info {
+  padding: 0 20rpx;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  font-size: 28rpx;
+}
+
+.contact-label {
+  color: #999999;
+  margin-right: 10rpx;
+  width: 120rpx;
+}
+
+.contact-value {
+  color: #333333;
+  flex: 1;
+}
+
+/* 底部版权样式 */
+.footer {
+  text-align: center;
+  padding: 40rpx 0 20rpx;
+  color: #999999;
+  font-size: 24rpx;
+  border-top: 1rpx solid #e0e0e0;
+  margin-top: 40rpx;
+}
+
+.copyright {
+  line-height: 36rpx;
+}

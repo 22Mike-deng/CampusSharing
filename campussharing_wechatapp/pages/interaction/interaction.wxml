@@ -1,0 +1,45 @@
+<!--pages/interaction/interaction.wxml-->
+<view class="interaction-container">
+  <!-- 页面标题 -->
+  <view class="page-title">我的互动</view>
+  
+  <!-- 空状态 -->
+  <view wx:if="{{isEmpty}}" class="empty-state">
+    <image src="/images/empty.png" mode="aspectFit" class="empty-icon"></image>
+    <text class="empty-text">暂无互动消息</text>
+  </view>
+  
+  <!-- 互动列表 -->
+  <view wx:else class="interaction-list">
+    <view wx:for="{{interactionList}}" wx:key="index" class="interaction-item" bindtap="goToDetail" data-material-id="{{item.material_id}}">
+      <!-- 通知类型图标 -->
+      <view class="item-icon">
+        <image wx:if="{{item.type === 2}}" src="/images/comment.png" mode="aspectFit"></image>
+        <image wx:else src="/images/reply.png" mode="aspectFit"></image>
+      </view>
+      
+      <!-- 通知内容 -->
+      <view class="item-content">
+        <view class="item-header">
+          <text class="item-title">{{item.title}}</text>
+          <!-- 未读红点 -->
+          <view wx:if="{{item.is_read === 0}}" class="unread-dot"></view>
+        </view>
+        <text class="item-desc">{{item.content}}</text>
+        <view class="item-footer">
+          <text class="item-time">{{item.create_time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 加载更多 -->
+  <view wx:if="{{loading && !isEmpty}}" class="loading-more">
+    <text>加载中...</text>
+  </view>
+  
+  <!-- 没有更多数据 -->
+  <view wx:if="{{!hasMore && !isEmpty}}" class="no-more">
+    <text>没有更多数据了</text>
+  </view>
+</view>

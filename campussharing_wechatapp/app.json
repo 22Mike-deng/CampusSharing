@@ -1,0 +1,68 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/category/category",
+    "pages/upload/upload",
+    "pages/notification/notification",
+    "pages/profile/profile",
+    "pages/search/search",
+    "pages/detail/detail",
+    "pages/logs/logs",
+    "pages/favorite/favorite",
+    "pages/myupload/myupload",
+    "pages/download/download",
+    "pages/change-password/change-password",
+    "pages/personal-settings/personal-settings",
+    "pages/interaction/interaction",
+    "pages/feedback/feedback",
+    "pages/about/about"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "校园共享",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/category/category",
+        "text": "分类",
+        "iconPath": "images/icons/category.png",
+        "selectedIconPath": "images/icons/category-active.png"
+      },
+      {
+        "pagePath": "pages/upload/upload",
+        "text": "上传",
+        "iconPath": "images/icons/upload.png",
+        "selectedIconPath": "images/icons/upload-active.png"
+      },
+      {
+        "pagePath": "pages/notification/notification",
+        "text": "通知",
+        "iconPath": "images/icons/bell1.png",
+        "selectedIconPath": "images/icons/bell1-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/icons/user-circle1.png",
+        "selectedIconPath": "images/icons/user-circle1-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

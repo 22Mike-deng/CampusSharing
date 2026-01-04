@@ -1,0 +1,299 @@
+<!--pages/detail/detail.wxml-->
+<!-- 加载状态 -->
+<view class="loading-container" wx:if="{{isLoading}}">
+  <van-loading type="spinner" color="#1989fa" size="30px" />
+  <text class="loading-text">加载中...</text>
+</view>
+
+<!-- 资料详情 -->
+<view class="detail-container" wx:else>
+  <!-- 资料基本信息 -->
+  <view class="material-info">
+    <!-- 封面图片 -->
+    <view class="cover-container">
+      <image class="material-cover" src="{{material.cover}}" mode="aspectFill" />
+      <!-- 举报按钮，非当前用户资料显示 -->
+      <view class="report-material-btn" wx:if="{{material.uploaderId !== currentUserId}}" bindtap="showReportMaterialModal">
+        <image src="/images/report-material.png" mode="aspectFill" class="report-icon" />
+      </view>
+    </view>
+    
+    <!-- 资料标题和描述 -->
+    <view class="material-header">
+      <text class="material-title">{{material.title}}</text>
+      <text class="material-description">{{material.description}}</text>
+    </view>
+    
+    <!-- 资料元数据 -->
+    <view class="material-meta">
+      <view class="meta-item">
+        <text class="meta-label">分类：</text>
+        <text class="meta-value">{{material.categoryName}}</text>
+      </view>
+      <view class="meta-item">
+        <text class="meta-label">上传者：</text>
+        <text class="meta-value">{{material.uploaderName}}</text>
+      </view>
+      <view class="meta-item">
+        <text class="meta-label">上传时间：</text>
+        <text class="meta-value">{{material.uploadTime}}</text>
+      </view>
+    </view>
+    
+    <!-- 文件信息 -->
+    <view class="file-info">
+      <view class="file-item">
+        <text class="file-label">文件大小：</text>
+        <text class="file-value">{{formattedFileSize}}</text>
+      </view>
+      <view class="file-item">
+        <text class="file-label">文件类型：</text>
+        <text class="file-value">{{material.fileType}}</text>
+      </view>
+      <view class="file-item">
+        <text class="file-label">浏览次数：</text>
+        <text class="file-value">{{material.viewCount}}</text>
+      </view>
+    </view>
+    
+    <!-- 标签区域 -->
+    <view class="tags-section" wx:if="{{tags && tags.length > 0}}">
+      <view class="tags-title">标签：</view>
+      <view class="tags-container">
+        <view class="tag-item" wx:for="{{tags}}" wx:key="id">{{item.name}}</view>
+      </view>
+    </view>
+    
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="download-btn" type="primary" bindtap="showDownloadConfirmModal">下载资料</button>
+      <button class="collect-btn" bindtap="toggleCollect">
+        <image src="{{isCollected ? '/images/collected.png' : '/images/collect.png'}}" mode="aspectFit" class="collect-icon" />
+        <text>{{isCollected ? '已收藏' : '收藏'}}</text>
+      </button>
+    </view>
+    
+    <!-- 下载确认弹窗 -->
+    <view class="download-modal" wx:if="{{isDownloadConfirmVisible}}">
+      <view class="download-modal-overlay" bindtap="hideDownloadConfirmModal"></view>
+      <view class="download-modal-content">
+        <view class="download-modal-header">
+          <text class="download-modal-title">确认下载</text>
+          <text class="download-modal-close" bindtap="hideDownloadConfirmModal">×</text>
+        </view>
+        <view class="download-modal-body">
+          <text class="download-modal-message">确定要下载这份资料吗？</text>
+        </view>
+        <view class="download-modal-footer">
+          <button class="download-modal-btn cancel-btn" bindtap="hideDownloadConfirmModal">取消</button>
+          <button class="download-modal-btn submit-btn" type="primary" bindtap="confirmDownload">确认下载</button>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 下载进度弹窗 -->
+    <view class="download-modal" wx:if="{{isDownloadProgressVisible}}">
+      <view class="download-modal-overlay" bindtap="closeDownloadProgressModal"></view>
+      <view class="download-modal-content">
+        <view class="download-modal-header">
+          <text class="download-modal-title">下载中</text>
+          <text class="download-modal-close" bindtap="closeDownloadProgressModal">×</text>
+        </view>
+        <view class="download-modal-body">
+          <view class="download-progress-container">
+            <view class="download-progress-bar">
+              <view class="download-progress-fill" style="width: {{downloadProgress}}"></view>
+            </view>
+            <text class="download-progress-text">{{downloadProgress}}%</text>
+          </view>
+          <text class="download-modal-message">正在下载资料，请稍候...</text>
+        </view>
+        <view class="download-modal-footer">
+          <button class="download-modal-btn cancel-btn" bindtap="cancelDownload">取消下载</button>
+        </view>
+      </view>
+    </view>
+</view>
+
+<!-- 资料举报弹窗 -->
+<view class="report-modal" wx:if="{{isReportMaterialVisible}}">
+  <view class="report-modal-overlay" bindtap="hideReportModal"></view>
+  <view class="report-modal-content">
+    <view class="report-modal-header">
+      <text class="report-modal-title">举报资料</text>
+      <text class="report-modal-close" bindtap="hideReportModal">×</text>
+    </view>
+    <view class="report-modal-body">
+      <!-- 举报原因 -->
+      <view class="report-section">
+        <text class="report-section-title">举报原因</text>
+        <radio-group class="report-reason-group" bindchange="changeReportReason">
+          <label class="report-reason-item" wx:for="{{reportReasons.material}}" wx:key="value">
+            <radio value="{{item.value}}" checked="{{reportReason === item.value}}" />
+            <text>{{item.label}}</text>
+          </label>
+        </radio-group>
+      </view>
+      <!-- 举报描述 -->
+      <view class="report-section">
+        <text class="report-section-title">举报描述（可选）</text>
+        <textarea 
+          class="report-description-input" 
+          placeholder="请输入举报描述" 
+          value="{{reportDescription}}" 
+          bindinput="inputReportDescription"
+          maxlength="200"
+        ></textarea>
+      </view>
+    </view>
+    <view class="report-modal-footer">
+      <button class="report-modal-btn cancel-btn" bindtap="hideReportModal">取消</button>
+      <button class="report-modal-btn submit-btn" type="primary" bindtap="submitReport">提交</button>
+    </view>
+  </view>
+</view>
+
+<!-- 评论举报弹窗 -->
+<view class="report-modal" wx:if="{{isReportCommentVisible}}">
+  <view class="report-modal-overlay" bindtap="hideReportModal"></view>
+  <view class="report-modal-content">
+    <view class="report-modal-header">
+      <text class="report-modal-title">举报</text>
+      <text class="report-modal-close" bindtap="hideReportModal">×</text>
+    </view>
+    <view class="report-modal-body">
+      <!-- 举报类型 -->
+      <view class="report-section">
+        <text class="report-section-title">举报类型</text>
+        <radio-group class="report-type-group" bindchange="changeReportType">
+          <label class="report-type-item">
+            <radio value="comment" checked="{{reportType === 'comment'}}" />
+            <text>举报评论</text>
+          </label>
+          <label class="report-type-item">
+            <radio value="user" checked="{{reportType === 'user'}}" />
+            <text>举报用户</text>
+          </label>
+        </radio-group>
+      </view>
+      <!-- 举报原因 -->
+      <view class="report-section">
+        <text class="report-section-title">举报原因</text>
+        <radio-group class="report-reason-group" bindchange="changeReportReason">
+          <label class="report-reason-item" wx:for="{{reportReasons[reportType]}}" wx:key="value">
+            <radio value="{{item.value}}" checked="{{reportReason === item.value}}" />
+            <text>{{item.label}}</text>
+          </label>
+        </radio-group>
+      </view>
+      <!-- 举报描述 -->
+      <view class="report-section">
+        <text class="report-section-title">举报描述（可选）</text>
+        <textarea 
+          class="report-description-input" 
+          placeholder="请输入举报描述" 
+          value="{{reportDescription}}" 
+          bindinput="inputReportDescription"
+          maxlength="200"
+        ></textarea>
+      </view>
+    </view>
+    <view class="report-modal-footer">
+      <button class="report-modal-btn cancel-btn" bindtap="hideReportModal">取消</button>
+      <button class="report-modal-btn submit-btn" type="primary" bindtap="submitReport">提交</button>
+    </view>
+  </view>
+</view>
+  
+  <!-- 评论区域 -->
+  <view class="comment-section">
+    <view class="comment-header">
+      <text class="comment-title">评论</text>
+    </view>
+    
+    <!-- 评论列表 -->
+    <view class="comment-list" wx:if="{{comments.length > 0}}">
+      <!-- 评论项 -->
+      <view class="comment-item" wx:for="{{comments}}" wx:key="id" wx:if="{{commentItem.parentId === 0}}" wx:for-item="commentItem">
+        <!-- 评论内容 -->
+            <view class="comment-content">
+              <!-- 头像 -->
+              <image class="comment-avatar" src="{{commentItem.avatar ? (commentItem.avatar.startsWith('http') ? commentItem.avatar : baseUrl + commentItem.avatar) : '/images/default-avatar.png'}}" mode="aspectFill" />
+              <!-- 评论信息 -->
+              <view class="comment-info">
+                <view class="comment-header">
+                  <text class="comment-username">{{commentItem.nickname || commentItem.username || '匿名用户'}}</text>
+                  <text class="comment-time">{{commentItem.createTime || ''}}</text>
+                </view>
+                <text class="comment-text">{{commentItem.content}}</text>
+                <!-- 操作按钮 -->
+                <view class="comment-actions">
+                  <text class="reply-btn" bindtap="showReplyInput" data-comment="{{commentItem}}">回复</text>
+                  <!-- 删除按钮，仅当前用户评论显示 -->
+                  <text class="delete-btn" wx:if="{{commentItem.userId === currentUserId}}" bindtap="deleteComment" data-comment-id="{{commentItem.id}}" data-is-reply="{{false}}">删除</text>
+                  <!-- 举报按钮，非当前用户评论显示 -->
+                  <text class="report-btn" wx:if="{{commentItem.userId !== currentUserId}}" bindtap="showReportCommentModal" data-comment="{{commentItem}}">举报</text>
+                </view>
+              </view>
+            </view>
+        
+        <!-- 回复列表 -->
+        <view class="reply-list">
+          <view class="reply-item" wx:for="{{commentItem.replies}}" wx:key="id" wx:for-item="replyItem">
+            <!-- 头像 -->
+            <image class="reply-avatar" src="{{replyItem.avatar ? (replyItem.avatar.startsWith('http') ? replyItem.avatar : baseUrl + replyItem.avatar) : '/images/default-avatar.png'}}" mode="aspectFill" />
+            <!-- 回复信息 -->
+            <view class="reply-info">
+              <view class="reply-header">
+                <text class="reply-username">{{replyItem.nickname || replyItem.username || '匿名用户'}}</text>
+                <text class="reply-time">{{replyItem.createTime || ''}}</text>
+              </view>
+              <text class="reply-text">{{replyItem.content}}</text>
+              <!-- 操作按钮 -->
+            <view class="reply-actions">
+              <text class="reply-btn" bindtap="showReplyInput" data-comment="{{replyItem}}">回复</text>
+              <!-- 删除按钮，仅当前用户评论显示 -->
+              <text class="delete-btn" wx:if="{{replyItem.userId === currentUserId}}" bindtap="deleteComment" data-comment-id="{{replyItem.id}}" data-is-reply="{{true}}">删除</text>
+              <!-- 举报按钮，非当前用户评论显示 -->
+              <text class="report-btn" wx:if="{{replyItem.userId !== currentUserId}}" bindtap="showReportCommentModal" data-comment="{{replyItem}}">举报</text>
+            </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 加载更多 -->
+      <view class="load-more" wx:if="{{hasMoreComments}}">
+        <van-loading type="spinner" color="#1989fa" size="20px" wx:if="{{isLoadingComments}}" />
+        <text class="load-more-text" wx:else bindtap="loadMoreComments">加载更多</text>
+      </view>
+    </view>
+    
+    <!-- 空状态 -->
+    <view class="comment-empty" wx:else>
+      <text class="empty-text">暂无评论</text>
+    </view>
+  </view>
+</view>
+
+<!-- 固定底部的评论输入框 -->
+<view class="comment-input-section">
+  <!-- 回复目标信息 -->
+  <view class="reply-to-info" wx:if="{{replyTo}}">
+    <text class="reply-to-text">回复 @{{replyTo.nickname || replyTo.username || '匿名用户'}}：</text>
+    <text class="cancel-reply" bindtap="cancelReply">取消</text>
+  </view>
+  <!-- 评论/回复输入框容器 -->
+  <view class="comment-input-container">
+    <input 
+      class="comment-input" 
+      placeholder="{{replyTo ? '写下你的回复...' : '写下你的评论...'}}" 
+      value="{{commentInput}}" 
+      bindinput="onCommentInput" 
+      bindconfirm="submitComment"
+    />
+    <button class="send-btn" type="primary" bindtap="submitComment" loading="{{isCommenting}}">
+      发送
+    </button>
+  </view>
+</view>
