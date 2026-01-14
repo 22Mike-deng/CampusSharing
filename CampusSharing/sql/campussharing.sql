@@ -288,7 +288,7 @@ CREATE TABLE `material`  (
   `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL COMMENT '简介',
   `cover` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '封面URL',
   `file_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL COMMENT '文件URL',
-  `file_size` int(0) NULL DEFAULT NULL COMMENT '文件大小（字节）',
+  `file_size` int(  0) NULL DEFAULT NULL COMMENT '文件大小（字节）',
   `file_type` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '文件类型',
   `uploader_id` int(0) NOT NULL COMMENT '上传者ID（关联User表）',
   `category_id` int(0) NOT NULL COMMENT '分类ID（关联Category表）',

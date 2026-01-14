@@ -91,34 +91,6 @@ public class FavoriteController {
      * 小程序端调用
      * @param userId 用户ID
      * @return 收藏的资料列表
-     * 返回码：200 成功，500 失败
-     * 返回示例：{
-     *     "code": 200,
-     *     "msg": "成功",
-     *     "data": [
-     *         {
-     *             "id": 1,
-     *             "title": "收藏的资料1",
-     *             "cover": "https://example.com/cover1.jpg",
-     *             "description": "这是收藏的资料1的描述",
-     *             "fileUrl": "https://example.com/file1.pdf",
-     *             "fileType": "pdf",
-     *             "categoryId": 1,
-     *             "categoryName": "课程资料",
-     *             "uploaderId": 1,
-     *             "uploaderName": "用户A",
-     *             "reviewStatus": 1,
-     *             "status": 0,
-     *             "isPublic": 1,
-     *             "isDeleted": 0,
-     *             "viewCount": 100,
-     *             "downloadCount": 50,
-     *             "uploadTime": "2025-11-21T10:00:00",
-     *             "updateTime": "2025-11-21T10:00:00"
-     *         },
-     *         ...
-     *     ]
-     * }
      */
     @GetMapping("/user/{userId}")
     public AjaxResult getFavoriteMaterialsByUserId(@PathVariable Integer userId) {

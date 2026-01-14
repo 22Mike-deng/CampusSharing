@@ -78,37 +78,6 @@ public class MaterialController {
      * 小程序端调用
      * @param categoryId 分类ID
      * @return 资料列表
-     * 返回码：200 成功
-     * 返回示例：{
-     *     "code": 200,
-     *     "msg": "成功",
-     *     "data": [
-     *         {
-     *             "id": 1,
-     *             "title": "资料1",
-     *             "cover": "https://example.com/cover1.jpg",
-     *             "description": "这是资料1的描述",
-     *             "fileUrl": "https://example.com/file1.pdf",
-     *             "fileType": "pdf",
-     *             "categoryId": 1,
-     *             "categoryName": "课程资料",
-     *             "uploaderId": 1,
-     *             "uploaderName": "用户A",
-     *             "reviewStatus": 1,
-     *             "status": 1,
-     *             "isPublic": 1,
-     *             "isDeleted": 0,
-     *             "viewCount": 100,
-     *             "downloadCount": 50,
-     *             "uploadTime": "2025-11-21T10:00:00",
-     *             "updateTime": "2025-11-21T10:00:00"
-     *         },
-     *         ...
-     *     ]
-     * }
-     * 查询构造器QueryWrapper：
-     * 1. 筛选条件：categoryId = #{categoryId}, reviewStatus = 1（已审核）, status = 0（正常）, isPublic = 1（公开）, isDeleted = 0（未删除）
-     * 2. 排序：create_time（创建时间）降序
      */
     @GetMapping("category/{categoryId}")
     public AjaxResult getMaterialsByCategoryId(@PathVariable Integer categoryId){
@@ -126,37 +95,6 @@ public class MaterialController {
      * 小程序端调用
      * @param limit 数量限制，默认10条
      * @return 最新资料列表
-     * 返回码：200 成功
-     * 返回示例：{
-     *     "code": 200,
-     *     "msg": "成功",
-     *     "data": [
-     *         {
-     *             "id": 1,
-     *             "title": "最新资料1",
-     *             "cover": "https://example.com/cover1.jpg",
-     *             "description": "这是最新资料1的描述",
-     *             "fileUrl": "https://example.com/file1.pdf",
-     *             "fileType": "pdf",
-     *             "categoryId": 1,
-     *             "categoryName": "课程资料",
-     *             "uploaderId": 1,
-     *             "uploaderName": "用户A",
-     *             "reviewStatus": 1,
-     *             "status": 1,
-     *             "isPublic": 1,
-     *             "isDeleted": 0,
-     *             "viewCount": 100,
-     *             "downloadCount": 50,
-     *             "uploadTime": "2025-11-21T10:00:00",
-     *             "updateTime": "2025-11-21T10:00:00"
-     *         },
-     *         ...
-     *     ]
-     * }
-     * 查询构造器QueryWrapper：
-     * 1. 筛选条件：reviewStatus = 1（已审核）, status = 0（正常）, isPublic = 1（公开）, isDeleted = 0（未删除）
-     * 2. 排序：upload_time（上传时间）降序
      */
     @GetMapping("latest")
     public AjaxResult getLatestMaterials(@RequestParam(defaultValue = "20") Integer limit){
@@ -174,37 +112,6 @@ public class MaterialController {
      * 小程序端调用
      * @param userId 用户ID
      * @return 用户上传的资料列表
-     * 返回码：200 成功
-     * 返回示例：{
-     *     "code": 200,
-     *     "msg": "成功",
-     *     "data": [
-     *         {
-     *             "id": 1,
-     *             "title": "用户上传的资料1",
-     *             "cover": "https://example.com/cover1.jpg",
-     *             "description": "这是用户上传的资料1的描述",
-     *             "fileUrl": "https://example.com/file1.pdf",
-     *             "fileType": "pdf",
-     *             "categoryId": 1,
-     *             "categoryName": "课程资料",
-     *             "uploaderId": 1,
-     *             "uploaderName": "用户A",
-     *             "reviewStatus": 1,
-     *             "status": 1,
-     *             "isPublic": 1,
-     *             "isDeleted": 0,
-     *             "viewCount": 100,
-     *             "downloadCount": 50,
-     *             "uploadTime": "2025-11-21T10:00:00",
-     *             "updateTime": "2025-11-21T10:00:00"
-     *         },
-     *         ...
-     *     ]
-     * }
-     * 查询构造器QueryWrapper：
-     * 1. 筛选条件：uploader_id = #{userId}, reviewStatus = 1（已审核）, status = 0（正常）, isPublic = 1（公开）, isDeleted = 0（未删除）
-     * 2. 排序：upload_time（上传时间）降序
      */
     @GetMapping("user/{userId}")
     public AjaxResult getUserUploadedMaterials(@PathVariable Integer userId){
