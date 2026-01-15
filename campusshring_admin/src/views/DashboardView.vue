@@ -48,7 +48,7 @@
       </div>
 
       <!-- 统计卡片 -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-8">
         <el-card shadow="hover" class="cursor-pointer" @click="navigateToUser">
           <div class="flex items-center justify-between">
             <div>
@@ -96,9 +96,39 @@
             </div>
           </div>
         </el-card>
+        
+        <el-card shadow="hover" class="cursor-pointer" @click="navigateToMaterial">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm text-gray-500">下载次数</p>
+              <h3 class="text-2xl font-bold text-gray-900 mt-1">{{ totalStats.downloadCount }}</h3>
+            </div>
+            <div class="bg-teal-100 p-3 rounded-full">
+              <Download class="text-teal-600 text-xl" />
+            </div>
+          </div>
+        </el-card>
       </div>
 
-      <!-- 第二行：用户总数趋势图和资料总数趋势图 -->
+      <!-- 第二行：下载次数趋势图 -->
+      <div class="grid grid-cols-1 gap-6 mt-8">
+        <el-card shadow="hover">
+          <template #header>
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+              <span class="text-lg font-medium">下载次数趋势</span>
+              <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                <el-select v-model="downloadChartType" placeholder="图表类型" size="small" style="width: 100px;">
+                  <el-option label="折线图" value="line" />
+                  <el-option label="柱状图" value="bar" />
+                </el-select>
+              </div>
+            </div>
+          </template>
+          <div ref="downloadChartRef" class="w-full h-80"></div>
+        </el-card>
+      </div>
+
+      <!-- 第三行：用户总数趋势图和资料总数趋势图 -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         <!-- 用户总数趋势图 -->
         <el-card shadow="hover">
@@ -169,7 +199,7 @@
         </el-card>
       </div>
 
-      <!-- 第三行：标签总数趋势图和分类总数趋势图 -->
+      <!-- 第四行：标签总数趋势图和分类总数趋势图 -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- 标签总数趋势图 -->
         <el-card shadow="hover">
@@ -207,6 +237,7 @@
           <div ref="categoryChartRef" class="w-full h-80"></div>
         </el-card>
       </div>
+      
     </main>
   </div>
 </template>
@@ -222,7 +253,8 @@ import {
   User,
   Document,
   CollectionTag,
-  Grid
+  Grid,
+  Download
 } from '@element-plus/icons-vue';
 
 // 定义统计数据类型
@@ -231,6 +263,7 @@ interface TotalStats {
   materialCount: number;
   tagCount: number;
   categoryCount: number;
+  downloadCount: number;
 }
 
 // 定义趋势数据类型
@@ -248,7 +281,8 @@ const totalStats = ref<TotalStats>({
   userCount: 0,
   materialCount: 0,
   tagCount: 0,
-  categoryCount: 0
+  categoryCount: 0,
+  downloadCount: 0
 });
 
 // 未处理数量
@@ -272,12 +306,17 @@ let userChart: echarts.ECharts | null = null;
 let materialChart: echarts.ECharts | null = null;
 let tagChart: echarts.ECharts | null = null;
 let categoryChart: echarts.ECharts | null = null;
+let downloadChart: echarts.ECharts | null = null;
 
 // 图表容器引用
 const userChartRef = ref<HTMLElement | null>(null);
 const materialChartRef = ref<HTMLElement | null>(null);
 const tagChartRef = ref<HTMLElement | null>(null);
 const categoryChartRef = ref<HTMLElement | null>(null);
+const downloadChartRef = ref<HTMLElement | null>(null);
+
+// 下载图表类型
+const downloadChartType = ref('line');
 
 // 获取基础统计数据
 async function fetchTotalStats() {
@@ -407,6 +446,18 @@ async function fetchCategoryTrend() {
     renderChart(categoryChartRef, categoryChart, trendData, categoryChartType.value, '分类总数趋势', chartType);
   } catch (error) {
     console.error('获取分类趋势数据失败:', error);
+  }
+}
+
+// 获取下载趋势数据
+async function fetchDownloadTrend() {
+  try {
+    const response = await axios.get('/api/admin/count/download/trend');
+    const trendData = response.data.trendData;
+    const chartType = response.data.chartType || 'single';
+    renderChart(downloadChartRef, downloadChart, trendData, downloadChartType.value, '下载次数趋势', chartType);
+  } catch (error) {
+    console.error('获取下载趋势数据失败:', error);
   }
 }
 
@@ -604,6 +655,7 @@ function handleResize() {
   materialChart?.resize();
   tagChart?.resize();
   categoryChart?.resize();
+  downloadChart?.resize();
 }
 
 // 导航方法
@@ -646,6 +698,10 @@ watch(tagChartType, () => {
 
 watch(categoryChartType, () => {
   fetchCategoryTrend();
+});
+
+watch(downloadChartType, () => {
+  fetchDownloadTrend();
 });
 
 // 监听用户筛选类型变化，重置筛选值
@@ -694,6 +750,7 @@ onMounted(() => {
     fetchMaterialTrend();
     fetchTagTrend();
     fetchCategoryTrend();
+    fetchDownloadTrend();
   }, 100);
   
   // 监听窗口大小变化
@@ -707,6 +764,7 @@ onUnmounted(() => {
   materialChart?.dispose();
   tagChart?.dispose();
   categoryChart?.dispose();
+  downloadChart?.dispose();
   
   // 移除事件监听
   window.removeEventListener('resize', handleResize);

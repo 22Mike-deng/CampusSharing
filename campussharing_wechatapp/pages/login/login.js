@@ -821,10 +821,19 @@ Page({
           app.globalData.token = loginData.token
           app.globalData.userId = loginData.userId
           
-          // 跳转到首页
-          wx.switchTab({
-            url: '/pages/index/index'
+          // 显示登录成功提示
+          wx.showToast({
+            title: '登录成功',
+            icon: 'success',
+            duration: 1500
           })
+          
+          // 延迟后跳转到首页，与微信登录保持一致
+          setTimeout(() => {
+            wx.switchTab({
+              url: '/pages/index/index'
+            })
+          }, 1500)
         } else {
           wx.showToast({
             title: res.data.msg || res.data.message || '登录失败',

@@ -2,17 +2,13 @@ package com.my.campussharing.controller.admin;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.my.campussharing.domain.Category;
+import com.my.campussharing.domain.Download;
 import com.my.campussharing.domain.Feedback;
 import com.my.campussharing.domain.Material;
 import com.my.campussharing.domain.Report;
 import com.my.campussharing.domain.Tag;
 import com.my.campussharing.domain.User;
-import com.my.campussharing.service.CategoryService;
-import com.my.campussharing.service.FeedbackService;
-import com.my.campussharing.service.MaterialService;
-import com.my.campussharing.service.ReportService;
-import com.my.campussharing.service.TagService;
-import com.my.campussharing.service.UserService;
+import com.my.campussharing.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -52,6 +48,9 @@ public class CountController {
     @Autowired
     private FeedbackService feedbackService;
 
+    @Autowired
+    private DownloadService downloadService;
+
     /**
      * 获取基础统计数据
      * @return 包含用户总数、资料总数、标签总数、分类总数的Map
@@ -80,11 +79,16 @@ public class CountController {
         categoryWrapper.eq("status", 0); // 假设0表示正常状态，非删除
         long categoryCount = categoryService.count(categoryWrapper);
         
+        // 5. 统计下载次数（所有资料的下载次数总和）
+        QueryWrapper<Download> downloadWrapper = new QueryWrapper<>();
+        long downloadCount = downloadService.count(downloadWrapper);
+
         // 封装结果
         result.put("userCount", userCount);
         result.put("materialCount", materialCount);
         result.put("tagCount", tagCount);
         result.put("categoryCount", categoryCount);
+        result.put("downloadCount", downloadCount);
         
         return result;
     }
@@ -398,4 +402,23 @@ public class CountController {
         return result;
     }
 
+    /**
+     * 获取所有资料的下载次数趋势数据
+     * @return 所有资料的下载次数趋势数据
+     */
+    @GetMapping("/download/trend")
+    public Map<String, Object> getDownloadTrend() {
+        Map<String, Object> result = new HashMap<>();
+        QueryWrapper<Download> wrapper = new QueryWrapper<>();
+        
+        // 按创建时间分组统计，获取趋势数据
+        wrapper.select("DATE_FORMAT(download_time, '%Y-%m-%d') as date, SUM(1) as count");
+        wrapper.groupBy("DATE_FORMAT(download_time, '%Y-%m-%d')");
+        wrapper.orderByAsc("date");
+        
+        List<Map<String, Object>> trendData = downloadService.listMaps(wrapper);
+        result.put("trendData", trendData);
+        result.put("chartType", "single");
+        return result;
+    }
 }
