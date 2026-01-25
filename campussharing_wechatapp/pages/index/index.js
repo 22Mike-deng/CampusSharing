@@ -18,7 +18,11 @@ Page({
     loading: false, // 是否正在加载中，防止并发请求
     page: 1, // 当前页码
     pageSize: 10, // 每页数量
-    searchValue: '' // 搜索关键词
+    searchValue: '', // 搜索关键词
+    showLoading: true, // 全局加载状态
+    hotMaterialsLoading: true, // 热门资料加载状态
+    categoriesLoading: true, // 分类列表加载状态
+    latestMaterialsLoading: true // 最新资料加载状态
   },
 
   /**
@@ -69,13 +73,17 @@ Page({
           });
           
           self.setData({
-            hotMaterials: materials
+            hotMaterials: materials,
+            hotMaterialsLoading: false
           });
         } else {
           console.error('获取热门资料失败：', data);
           wx.showToast({
             title: '获取热门资料失败',
             icon: 'none'
+          });
+          self.setData({
+            hotMaterialsLoading: false
           });
         }
       })
@@ -85,6 +93,13 @@ Page({
           title: '网络错误，请重试',
           icon: 'none'
         });
+        self.setData({
+          hotMaterialsLoading: false
+        });
+      })
+      .finally(() => {
+        // 检查是否所有初始数据都已加载完成
+        self.checkAllDataLoaded();
       });
   },
 
@@ -123,13 +138,17 @@ Page({
           
           self.setData({
             categories: categories,
-            subcategories: subcategories
+            subcategories: subcategories,
+            categoriesLoading: false
           });
         } else {
           console.error('获取分类列表失败：', data);
           wx.showToast({
             title: '获取分类列表失败',
             icon: 'none'
+          });
+          self.setData({
+            categoriesLoading: false
           });
         }
       })
@@ -139,13 +158,22 @@ Page({
           title: '网络错误，请重试',
           icon: 'none'
         });
+        self.setData({
+          categoriesLoading: false
+        });
+      })
+      .finally(() => {
+        // 检查是否所有初始数据都已加载完成
+        self.checkAllDataLoaded();
       });
   },
 
   /**
    * 加载最新资料
    */
-  loadLatestMaterials: function(refresh = false) {
+  loadLatestMaterials: function(refresh) {
+    // 处理默认参数
+    refresh = refresh || false;
     const self = this;
     
     // 如果正在加载中，直接返回，防止并发请求
@@ -202,11 +230,19 @@ Page({
               });
             } else {
               // 追加数据时去重，避免重复
-              const existingIds = new Set(self.data.latestMaterials.map(item => item.id));
-              const newMaterials = materials.filter(item => !existingIds.has(item.id));
+              const existingIds = {};
+              self.data.latestMaterials.forEach(function(item) {
+                existingIds[item.id] = true;
+              });
+              const newMaterials = [];
+              materials.forEach(function(item) {
+                if (!existingIds[item.id]) {
+                  newMaterials.push(item);
+                }
+              });
               
               self.setData({
-                latestMaterials: [...self.data.latestMaterials, ...newMaterials],
+                latestMaterials: self.data.latestMaterials.concat(newMaterials),
                 hasMore: materials.length === self.data.pageSize, // 只有当返回的数据等于pageSize时，才可能有更多数据
                 page: self.data.page + 1 // 页码+1，准备加载下一页
               });
@@ -233,12 +269,15 @@ Page({
           });
         })
         .finally(() => {
-          // 无论成功失败，重置加载状态
-          self.isLoading = false;
-          self.setData({
-            loading: false
+            // 无论成功失败，重置加载状态
+            self.isLoading = false;
+            self.setData({
+              loading: false,
+              latestMaterialsLoading: false
+            });
+            // 检查是否所有初始数据都已加载完成
+            self.checkAllDataLoaded();
           });
-        });
     } else {
       // 没有选中分类时，加载最新上传的资料
       api.getLatestMaterials(self.data.page, self.data.pageSize)
@@ -262,11 +301,19 @@ Page({
               });
             } else {
               // 追加数据时去重，避免重复
-              const existingIds = new Set(self.data.latestMaterials.map(item => item.id));
-              const newMaterials = materials.filter(item => !existingIds.has(item.id));
+              const existingIds = {};
+              self.data.latestMaterials.forEach(function(item) {
+                existingIds[item.id] = true;
+              });
+              const newMaterials = [];
+              materials.forEach(function(item) {
+                if (!existingIds[item.id]) {
+                  newMaterials.push(item);
+                }
+              });
               
               self.setData({
-                latestMaterials: [...self.data.latestMaterials, ...newMaterials],
+                latestMaterials: self.data.latestMaterials.concat(newMaterials),
                 hasMore: materials.length === self.data.pageSize, // 只有当返回的数据等于pageSize时，才可能有更多数据
                 page: self.data.page + 1 // 页码+1，准备加载下一页
               });
@@ -296,16 +343,33 @@ Page({
           // 无论成功失败，重置加载状态
           self.isLoading = false;
           self.setData({
-            loading: false
+            loading: false,
+            latestMaterialsLoading: false
           });
+          // 检查是否所有初始数据都已加载完成
+          self.checkAllDataLoaded();
         });
+  }},
+
+  /**
+   * 检查是否所有初始数据都已加载完成
+   */
+  checkAllDataLoaded: function() {
+    const self = this;
+    // 如果所有初始数据都已加载完成，隐藏全局加载动画
+    if (!self.data.hotMaterialsLoading && !self.data.categoriesLoading && !self.data.latestMaterialsLoading) {
+      self.setData({
+        showLoading: false
+      });
     }
   },
 
   /**
    * 加载父类及其子类的所有资料
    */
-  loadCategoryAndChildrenMaterials: function(refresh = false) {
+  loadCategoryAndChildrenMaterials: function(refresh) {
+    // 处理默认参数
+    refresh = refresh || false;
     const self = this;
     
     // 如果正在加载中，直接返回，防止并发请求
@@ -340,30 +404,34 @@ Page({
       .then(results => {
         let allMaterials = [];
         
-        // 合并所有分类的资料，并使用Map去重
-        const materialMap = new Map();
+        // 合并所有分类的资料，并使用对象去重
+        const materialMap = {};
         
-        results.forEach(result => {
+        results.forEach(function(result) {
           if (result && result.code === 200 && result.data) {
-            const materials = result.data.map(item => {
+            const materials = result.data.map(function(item) {
               if (item.cover && !item.cover.startsWith('http')) {
                 item.cover = app.globalData.baseUrl + item.cover;
               }
               return item;
             });
             
-            // 使用Map根据id去重，保留最新的（后面的覆盖前面的）
-            materials.forEach(material => {
-              materialMap.set(material.id, material);
+            // 使用对象根据id去重，保留最新的（后面的覆盖前面的）
+            materials.forEach(function(material) {
+              materialMap[material.id] = material;
             });
           }
         });
         
-        // 将Map转换为数组
-        allMaterials = Array.from(materialMap.values());
+        // 将对象转换为数组
+        for (const key in materialMap) {
+          if (materialMap.hasOwnProperty(key)) {
+            allMaterials.push(materialMap[key]);
+          }
+        }
         
         // 根据上传时间排序（最新的在前）
-        allMaterials.sort((a, b) => {
+        allMaterials.sort(function(a, b) {
           return new Date(b.uploadTime) - new Date(a.uploadTime);
         });
         
@@ -377,7 +445,7 @@ Page({
         } else {
           // 否则追加数据
           self.setData({
-            latestMaterials: [...self.data.latestMaterials, ...allMaterials],
+            latestMaterials: self.data.latestMaterials.concat(allMaterials),
             hasMore: allMaterials.length === self.data.pageSize, // 只有当返回的数据等于pageSize时，才可能有更多数据
             page: self.data.page + 1 // 页码+1，准备加载下一页
           });
@@ -399,8 +467,11 @@ Page({
           // 无论成功失败，重置加载状态
           self.isLoading = false;
           self.setData({
-            loading: false
+            loading: false,
+            latestMaterialsLoading: false
           });
+          // 检查是否所有初始数据都已加载完成
+          self.checkAllDataLoaded();
         });
   },
 

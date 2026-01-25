@@ -20,12 +20,21 @@
     <view class="section-title">
       <text>热门资料</text>
     </view>
+    <!-- 加载骨架屏 -->
+    <view class="hot-swiper-loading" wx:if="{{hotMaterialsLoading}}">
+      <view class="hot-material-skeleton" wx:for="[1,2,3]" wx:key="index">
+        <view class="skeleton-cover"></view>
+        <view class="skeleton-title"></view>
+      </view>
+    </view>
+    <!-- 实际内容 -->
     <swiper 
       class="hot-swiper" 
       autoplay="{{true}}" 
       interval="3000" 
       duration="500"
       circular="{{true}}"
+      wx:else
     >
       <block wx:for="{{hotMaterials}}" wx:key="id">
         <swiper-item class="swiper-item" style="width: 660rpx; display: inline-block; box-sizing: border-box">
@@ -45,7 +54,14 @@
   <view class="section-title">
     <text>资料分类</text>
   </view>
-  <view class="category-grid">
+  <!-- 分类列表加载骨架屏 -->
+  <view class="category-grid-loading" wx:if="{{categoriesLoading}}">
+    <view class="category-skeleton" wx:for="[1,2,3,4,5,6]" wx:key="index">
+      <view class="skeleton-category-name"></view>
+    </view>
+  </view>
+  <!-- 分类列表实际内容 -->
+  <view class="category-grid" wx:else>
     <block wx:for="{{categories}}" wx:key="id">
       <view class="category-item {{currentCategory && currentCategory.id === item.id ? 'active' : ''}}" 
             bindtap="onCategorySelect" 
@@ -56,7 +72,7 @@
   </view>
   
   <!-- 子分类区域 -->
-  <view class="subcategory-section" wx:if="{{currentCategory && currentCategory.children && currentCategory.children.length > 0}}">
+  <view class="subcategory-section" wx:if="{{!categoriesLoading && currentCategory && currentCategory.children && currentCategory.children.length > 0}}">
     <view class="subcategory-grid">
       <view class="subcategory-item {{!currentSubcategory ? 'active' : ''}}" 
             bindtap="onSubcategorySelect" 
