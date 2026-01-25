@@ -56,7 +56,7 @@ public class CountController {
      * @return 包含用户总数、资料总数、标签总数、分类总数的Map
      */
     @GetMapping("/total")
-    public Map<String, Object> getTotalCount() {
+        public Map<String, Object> getTotalCount() {
         Map<String, Object> result = new HashMap<>();
         
         // 1. 统计用户总数（排除已删除用户）

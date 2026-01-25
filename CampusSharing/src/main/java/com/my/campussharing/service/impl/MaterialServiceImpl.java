@@ -43,7 +43,7 @@ public class MaterialServiceImpl extends ServiceImpl<MaterialMapper, Material>
         queryWrapper.orderByAsc("review_status");
         queryWrapper.orderByAsc("sort_order");
         queryWrapper.orderByDesc("create_time");
-        
+            
         // 添加未删除条件
         queryWrapper.eq("is_deleted", 0);
         
