@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { ElMessage } from 'element-plus';
+import { ElMessage, ElLoading } from 'element-plus';
 
 // 创建axios实例
 const request = axios.create({
@@ -7,6 +7,32 @@ const request = axios.create({
   timeout: 10000, // 请求超时时间
   withCredentials: true // 允许携带cookies
 });
+
+// 请求计数和加载实例
+let requestCount = 0;
+let loadingInstance: ReturnType<typeof ElLoading.service> | null = null;
+
+// 显示加载动画
+const showLoading = () => {
+  if (requestCount === 0) {
+    loadingInstance = ElLoading.service({
+      lock: false,
+      text: '数据加载中...',
+      background: 'rgba(255, 255, 255, 0.7)'
+    });
+  }
+  requestCount++;
+};
+
+// 隐藏加载动画
+const hideLoading = () => {
+  requestCount--;
+  if (requestCount <= 0 && loadingInstance) {
+    loadingInstance.close();
+    loadingInstance = null;
+    requestCount = 0;
+  }
+};
 
 // 请求拦截器
 request.interceptors.request.use(
@@ -17,10 +43,17 @@ request.interceptors.request.use(
     if (token) {
       config.headers['Authorization'] = `Bearer ${token}`;
     }
+    
+    // 显示加载动画（除非配置了不显示）
+    if (config.showLoading !== false) {
+      showLoading();
+    }
+    
     return config;
   },
   error => {
     console.error('请求错误:', error);
+    hideLoading();
     return Promise.reject(error);
   }
 );
@@ -28,6 +61,11 @@ request.interceptors.request.use(
 // 响应拦截器
 request.interceptors.response.use(
   response => {
+    // 隐藏加载动画
+    if (response.config.showLoading !== false) {
+      hideLoading();
+    }
+    
     // 检查responseType
     if (response.config.responseType === 'blob' || 
         response.config.responseType === 'arraybuffer' || 
@@ -50,6 +88,11 @@ request.interceptors.response.use(
   },
   error => {
     console.error('响应错误:', error);
+    
+    // 隐藏加载动画
+    if (error.config?.showLoading !== false) {
+      hideLoading();
+    }
     
     // 处理不同类型的错误
     if (error.response) {

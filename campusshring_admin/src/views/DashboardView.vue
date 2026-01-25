@@ -48,7 +48,7 @@
       </div>
 
       <!-- 统计卡片 -->
-      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-8" v-loading="loading">
         <el-card shadow="hover" class="cursor-pointer" @click="navigateToUser">
           <div class="flex items-center justify-between">
             <div>
@@ -124,7 +124,7 @@
               </div>
             </div>
           </template>
-          <div ref="downloadChartRef" class="w-full h-80"></div>
+          <div ref="downloadChartRef" class="w-full h-80" v-loading="chartLoading"></div>
         </el-card>
       </div>
 
@@ -168,7 +168,7 @@
               </div>
             </div>
           </template>
-          <div ref="userChartRef" class="w-full h-80"></div>
+          <div ref="userChartRef" class="w-full h-80" v-loading="chartLoading"></div>
         </el-card>
 
         <!-- 资料总数趋势图 -->
@@ -195,7 +195,7 @@
               </div>
             </div>
           </template>
-          <div ref="materialChartRef" class="w-full h-80"></div>
+          <div ref="materialChartRef" class="w-full h-80" v-loading="chartLoading"></div>
         </el-card>
       </div>
 
@@ -216,7 +216,7 @@
               </div>
             </div>
           </template>
-          <div ref="tagChartRef" class="w-full h-80"></div>
+          <div ref="tagChartRef" class="w-full h-80" v-loading="chartLoading"></div>
         </el-card>
 
         <!-- 分类总数趋势图 -->
@@ -234,7 +234,7 @@
               </div>
             </div>
           </template>
-          <div ref="categoryChartRef" class="w-full h-80"></div>
+          <div ref="categoryChartRef" class="w-full h-80" v-loading="chartLoading"></div>
         </el-card>
       </div>
       
@@ -275,6 +275,10 @@ interface TrendData {
 // 状态管理
 const router = useRouter();
 const isLoggingOut = ref(false);
+
+// 加载状态
+const loading = ref(true);
+const chartLoading = ref(true);
 
 // 基础统计数据
 const totalStats = ref<TotalStats>({
@@ -740,22 +744,40 @@ onMounted(() => {
   }
   
   // 获取数据
-  fetchTotalStats();
-  fetchUnprocessedFeedbackCount();
-  fetchUnprocessedReportCount();
-  
-  // 初始化图表
-  setTimeout(() => {
-    fetchUserTrend();
-    fetchMaterialTrend();
-    fetchTagTrend();
-    fetchCategoryTrend();
-    fetchDownloadTrend();
-  }, 100);
+  loadAllData();
   
   // 监听窗口大小变化
   window.addEventListener('resize', handleResize);
 });
+
+// 加载所有数据
+async function loadAllData() {
+  loading.value = true;
+  chartLoading.value = true;
+  
+  try {
+    // 并行获取基础数据
+    await Promise.all([
+      fetchTotalStats(),
+      fetchUnprocessedFeedbackCount(),
+      fetchUnprocessedReportCount()
+    ]);
+    loading.value = false;
+    
+    // 初始化图表
+    await Promise.all([
+      fetchUserTrend(),
+      fetchMaterialTrend(),
+      fetchTagTrend(),
+      fetchCategoryTrend(),
+      fetchDownloadTrend()
+    ]);
+  } catch (error) {
+    console.error('数据加载失败:', error);
+  } finally {
+    chartLoading.value = false;
+  }
+}
 
 // 组件卸载时执行
 onUnmounted(() => {
