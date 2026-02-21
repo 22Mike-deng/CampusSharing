@@ -6,7 +6,7 @@ import com.my.campussharing.dto.WechatRegisterRequestDTO;
 
 /**
  * 微信登录服务接口
- * @author 26440
+ * @author 20225080902007
  * @description 微信登录服务接口，提供微信小程序登录相关功能
  * @createDate 2025-11-14
  */

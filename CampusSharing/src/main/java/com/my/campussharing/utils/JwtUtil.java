@@ -14,7 +14,7 @@ import java.util.Map;
 
 /**
  * JWT工具类
- * @author 26440
+ * @author 20225080902007
  * @description JWT工具类，用于生成、验证和解析JWT令牌
  * @createDate 2025-11-06 16:39:33
  */

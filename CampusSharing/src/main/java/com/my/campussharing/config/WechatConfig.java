@@ -5,7 +5,7 @@ import org.springframework.context.annotation.Configuration;
 
 /**
  * 微信小程序配置类
- * @author 26440
+ * @author 20225080902007
  * @description 微信小程序配置类，用于存储微信小程序的AppID和AppSecret
  * @createDate 2025-11-14
  */

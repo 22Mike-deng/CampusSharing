@@ -4,7 +4,7 @@ import javax.validation.constraints.NotBlank;
 
 /**
  * 微信用户注册请求DTO
- * @author 26440
+ * @author 20225080902007
  * @description 微信用户注册请求数据传输对象，用于接收微信小程序用户注册请求参数
  * @createDate 2025-11-14
  */

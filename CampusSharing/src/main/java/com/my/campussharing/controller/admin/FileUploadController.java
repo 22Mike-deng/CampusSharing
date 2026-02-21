@@ -21,7 +21,7 @@ import java.util.Map;
 
 /**
  * 文件上传控制器
- * @author 26440
+ * @author 20225080902007
  * @description 文件上传控制器，处理头像和文档上传请求
  * @createDate 2025-11-06 16:39:33
  */

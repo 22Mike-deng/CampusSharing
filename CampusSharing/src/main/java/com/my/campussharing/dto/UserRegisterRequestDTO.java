@@ -4,7 +4,7 @@ import javax.validation.constraints.NotBlank;
 
 /**
  * 用户注册请求DTO
- * @author 26440
+ * @author 20225080902007
  * @description 用户注册请求数据传输对象，用于接收用户注册请求参数
  * @createDate 2025-11-18
  */

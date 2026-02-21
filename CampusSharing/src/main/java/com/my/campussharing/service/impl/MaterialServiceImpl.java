@@ -18,7 +18,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * @author 26440
+ * @author 20225080902007
  * @description 针对表【material(资料表)】的数据库操作Service实现
  * @createDate 2025-11-06 16:39:33
  * @Entity com.my.campussharing.domain.Material

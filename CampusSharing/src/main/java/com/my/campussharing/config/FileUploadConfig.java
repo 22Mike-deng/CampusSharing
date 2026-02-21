@@ -7,7 +7,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * 文件上传配置类
- * @author 26440
+ * @author 20225080902007
  * @description 文件上传配置类，用于配置文件上传相关参数和静态资源访问
  * @createDate 2025-11-06 16:39:33
  */

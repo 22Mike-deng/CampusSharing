@@ -16,7 +16,7 @@ import java.util.Objects;
 
 /**
  * 邮箱服务实现类
- * @author 26440
+ * @author 20225080902007
  * @description 用于发送邮件的服务实现类
  * @createDate 2025-12-18
  */

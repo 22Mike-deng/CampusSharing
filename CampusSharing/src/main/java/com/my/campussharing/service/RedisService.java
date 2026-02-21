@@ -2,7 +2,7 @@ package com.my.campussharing.service;
 
 /**
  * Redis服务接口
- * @author 26440
+ * @author 20225080902007
  * @description Redis服务接口，定义Redis相关的业务操作
  * @createDate 2025-11-14
  */

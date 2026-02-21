@@ -4,7 +4,8 @@ import java.util.Date;
 import lombok.Data;
 
 /**
- * 标签DTO类，用于控制层返回数据
+ * @author 20225080902007
+ * @description 标签DTO类，用于控制层返回数据
  * 包含标签基本信息及创建者昵称
  */
 @Data

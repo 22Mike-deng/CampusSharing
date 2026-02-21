@@ -2,7 +2,7 @@ package com.my.campussharing.service;
 
 /**
  * 邮箱服务接口
- * @author 26440
+ * @author 20225080902007
  * @description 用于发送邮件的服务接口
  * @createDate 2025-12-18
  */

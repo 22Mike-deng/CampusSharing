@@ -12,10 +12,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * @author 26440
+ * @author 20225080902007
  * @description 管理员标签管理控制器
  * @createDate 2025-11-14 15:19:35
- * @updateDate 2025-11-14 实现标签管理相关接口
  */
 @RestController
 @RequestMapping("/admin/tag")

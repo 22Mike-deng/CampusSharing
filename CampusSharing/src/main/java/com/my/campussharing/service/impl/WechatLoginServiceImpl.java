@@ -29,7 +29,7 @@ import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
-* @author 26440
+* @author 20225080902007
 * @description 微信登录服务实现类，提供微信小程序登录相关功能
 * @createDate 2025-11-14
 */

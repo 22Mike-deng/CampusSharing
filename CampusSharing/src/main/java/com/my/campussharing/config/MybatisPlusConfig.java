@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 
 /**
  * MyBatis-Plus配置类
- * @author 26440
+ * @author 20225080902007
  * @description MyBatis-Plus配置类，用于配置分页插件等
  * @createDate 2025-11-12
  */

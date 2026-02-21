@@ -15,7 +15,8 @@ import java.util.Set;
 import java.io.IOException;
 
 /**
- * 文件清理定时任务
+ * @author 20225080902007
+ * @description 文件清理定时任务
  * 每天凌晨2点执行，清理未被引用的文件、封面和头像
  */
 @Component

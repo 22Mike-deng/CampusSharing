@@ -19,7 +19,7 @@ import java.util.UUID;
 
 /**
  * 文件上传工具类
- * @author 26440
+ * @author 20225080902007
  * @description 文件上传工具类，提供文件上传、文件大小计算等功能
  * @createDate 2025-11-06 16:39:33
  */

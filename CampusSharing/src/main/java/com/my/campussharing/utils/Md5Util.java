@@ -5,7 +5,7 @@ import java.security.NoSuchAlgorithmException;
 
 /**
  * MD5加密工具类
- * @author 26440
+ * @author 20225080902007
  * @description MD5加密工具类，用于密码加密存储和验证
  * @createDate 2025-11-06 16:39:33
  */

@@ -3,7 +3,7 @@ package com.my.campussharing.dto;
 import lombok.Data;
 
 /**
- * @author 26440
+ * @author 20225080902007
  * @description 分类添加/更新DTO
  * @createDate 2025-11-12
  */

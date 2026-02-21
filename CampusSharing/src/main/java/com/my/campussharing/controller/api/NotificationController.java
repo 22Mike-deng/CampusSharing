@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 /**
  * 小程序通知管理控制器
  *
- * @author 26440
+ * @author 20225080902007
  * @since 2025-11-21
  */
 @RestController("apiNotificationController")

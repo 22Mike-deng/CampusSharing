@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
  * 全局异常处理器
- * @author 26440
+ * @author 20225080902007
  * @description 全局异常处理器，用于统一处理各种异常
  * @createDate 2025-11-06 16:39:33
  */

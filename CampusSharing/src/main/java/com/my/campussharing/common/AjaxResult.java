@@ -2,7 +2,7 @@ package com.my.campussharing.common;
 
 /**
  * 统一响应结果类
- * @author 26440
+ * @author 20225080902007
  * @description 统一响应结果类，用于封装API接口返回结果
  * @createDate 2025-11-06 16:39:33
  */

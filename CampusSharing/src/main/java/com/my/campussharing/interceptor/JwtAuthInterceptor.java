@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 
 /**
  * JWT认证拦截器
- * @author 26440
+ * @author 20225080902007
  * @description JWT认证拦截器，用于验证用户身份和权限
  * @createDate 2025-11-06 16:39:33
  */

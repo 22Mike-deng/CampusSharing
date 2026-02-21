@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 
 /**
  * 用户响应DTO
- * @author 26440
+ * @author 20225080902007
  * @description 用户响应数据传输对象，用于返回用户信息给前端
  * @createDate 2025-11-06 16:39:33
  */

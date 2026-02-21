@@ -8,7 +8,7 @@ import org.springframework.web.filter.CorsFilter;
 
 /**
  * CORS跨域配置类
- * @author 26440
+ * @author 20225080902007
  * @description 用于配置跨域资源共享，允许前端与后端API进行通信
  * @createDate 2024-10-26
  */

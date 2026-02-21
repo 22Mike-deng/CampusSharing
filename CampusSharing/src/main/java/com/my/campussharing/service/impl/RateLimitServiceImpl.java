@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * 限流服务实现类
- * @author 26440
+ * @author 20225080902007
  * @description 用于处理请求限流的服务实现类
  * @createDate 2025-12-18
  */

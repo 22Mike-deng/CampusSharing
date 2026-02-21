@@ -26,7 +26,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
-* @author 26440
+* @author 20225080902007
 * @description 针对表【user(用户表)】的数据库操作Service实现
 * @createDate 2025-11-11 20:23:36
 * @updateDate 2025-11-12 实现用户管理相关方法

@@ -5,6 +5,11 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
+/**
+ * @author 20225080902007
+ * @description 校园资料分享系统主应用类
+ * @createDate 2025-11-06 16:39:33
+ */
 @SpringBootApplication
 @MapperScan("com.my.campussharing.mapper")
 @EnableScheduling

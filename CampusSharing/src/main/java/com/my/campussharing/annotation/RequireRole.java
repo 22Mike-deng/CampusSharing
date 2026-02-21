@@ -7,7 +7,7 @@ import java.lang.annotation.Target;
 
 /**
  * 角色权限注解
- * @author 26440
+ * @author 20225080902007
  * @description 用于标识接口所需的角色权限
  * @createDate 2025-11-06 16:39:33
  */

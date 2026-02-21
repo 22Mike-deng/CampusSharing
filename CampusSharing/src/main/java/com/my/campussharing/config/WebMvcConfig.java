@@ -9,7 +9,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * Web MVC配置类
- * @author 26440
+ * @author 20225080902007
  * @description Web MVC配置类，用于注册拦截器等配置
  * @createDate 2025-11-06 16:39:33
  * @updateDate 2024-10-26 移除CORS配置，使用独立的CorsConfig类

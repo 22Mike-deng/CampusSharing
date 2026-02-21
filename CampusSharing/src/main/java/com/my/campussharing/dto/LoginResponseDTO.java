@@ -2,7 +2,7 @@ package com.my.campussharing.dto;
 
 /**
  * 登录响应DTO
- * @author 26440
+ * @author 20225080902007
  * @description 登录响应数据传输对象，用于返回登录结果给前端
  * @createDate 2025-11-06 16:39:33
  */

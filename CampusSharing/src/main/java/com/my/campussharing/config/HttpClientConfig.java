@@ -6,7 +6,7 @@ import org.springframework.web.client.RestTemplate;
 
 /**
  * HTTP客户端配置类
- * @author 26440
+ * @author 20225080902007
  * @description HTTP客户端配置类，用于配置RestTemplate等HTTP客户端
  * @createDate 2025-11-14
  */

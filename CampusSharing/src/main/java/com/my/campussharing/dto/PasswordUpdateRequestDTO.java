@@ -4,7 +4,7 @@ import javax.validation.constraints.NotBlank;
 
 /**
  * 密码修改请求DTO
- * @author 26440
+ * @author 20225080902007
  * @description 密码修改请求数据传输对象，用于接收前端密码修改请求参数
  * @createDate 2025-12-19
  */

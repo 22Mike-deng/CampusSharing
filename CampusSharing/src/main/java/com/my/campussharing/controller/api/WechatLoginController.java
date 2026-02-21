@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * @author 26440
+ * @author 20225080902007
  * @description 微信小程序授权登录控制器
  * @createDate 2025-11-14
  */

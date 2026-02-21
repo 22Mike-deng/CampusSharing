@@ -5,7 +5,7 @@ Page({
    * 页面的初始数据
    */
   data: {
-    version: '1.1.3',
+    version: '1.1.9',
     appName: '校园共享平台'
   },
 

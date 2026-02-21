@@ -11,7 +11,7 @@ import java.time.format.DateTimeFormatter;
 
 /**
  * Jackson配置类，用于处理Java 8日期时间类型的序列化
- * @author 26440
+ * @author 20225080902007
  * @description Jackson配置类
  * @createDate 2025-12-15
  */

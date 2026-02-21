@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 
 /**
  * 管理员权限拦截器
- * @author 26440
+ * @author 20225080902007
  * @description 管理员权限拦截器，用于验证JWT token和管理员权限
  * @createDate 2025-11-06 16:39:33
  */

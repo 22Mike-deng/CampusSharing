@@ -15,7 +15,7 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 
 /**
  * Redis配置类
- * @author 26440
+ * @author 20225080902007
  * @description Redis配置类，用于配置RedisTemplate序列化方式
  * @createDate 2025-11-14
  */
