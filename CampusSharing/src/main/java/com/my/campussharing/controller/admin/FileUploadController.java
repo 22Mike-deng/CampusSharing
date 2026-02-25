@@ -5,6 +5,7 @@ import com.my.campussharing.domain.Material;
 import com.my.campussharing.service.MaterialService;
 import com.my.campussharing.utils.FileUploadUtil;
 import lombok.Data;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,6 +26,7 @@ import java.util.Map;
  * @description 文件上传控制器，处理头像和文档上传请求
  * @createDate 2025-11-06 16:39:33
  */
+@Slf4j
 @RestController
 @RequestMapping("/admin/upload")
 public class FileUploadController {
@@ -42,19 +44,29 @@ public class FileUploadController {
      */
     @PostMapping("/uploadAvatar")
     public AjaxResult uploadAvatar(@RequestParam("file") MultipartFile file) {
+        log.info("========== 开始上传头像 ==========");
+        log.info("原始文件名: {}", file.getOriginalFilename());
+        log.info("文件类型: {}", file.getContentType());
+        log.info("文件大小: {} bytes ({})", file.getSize(), FileUploadUtil.formatFileSize(file.getSize()));
+        
         try {
             if (file.isEmpty()) {
+                log.warn("上传文件为空");
                 return AjaxResult.error("上传文件不能为空");
             }
             
             // 上传文件
+            log.debug("开始执行文件上传...");
             String filePath = fileUploadUtil.uploadAvatar(file);
+            log.info("文件上传成功，访问路径: {}", filePath);
             
             // 计算文件大小
             String fileSize = FileUploadUtil.formatFileSize(file.getSize());
             
             // 计算文件MD5
+            log.debug("开始计算文件MD5...");
             String md5 = FileUploadUtil.calculateMD5(file);
+            log.info("文件MD5: {}", md5);
             
             // 构建返回结果
             Map<String, Object> result = new HashMap<>();
@@ -63,14 +75,19 @@ public class FileUploadController {
             result.put("fileSize", fileSize);
             result.put("md5", md5);
             
+            log.info("========== 头像上传完成 ==========");
             return AjaxResult.success("头像上传成功", result);
         } catch (IllegalArgumentException e) {
+            log.error("参数校验失败: {}", e.getMessage());
             return AjaxResult.error(e.getMessage());
         } catch (IOException e) {
+            log.error("文件上传IO异常: {}", e.getMessage(), e);
             return AjaxResult.error("文件上传失败：" + e.getMessage());
         } catch (NoSuchAlgorithmException e) {
+            log.error("MD5计算异常: {}", e.getMessage(), e);
             return AjaxResult.error("文件MD5计算失败：" + e.getMessage());
         } catch (Exception e) {
+            log.error("上传异常: {}", e.getMessage(), e);
             return AjaxResult.error("上传失败：" + e.getMessage());
         }
     }
@@ -91,21 +108,35 @@ public class FileUploadController {
             @RequestParam(value = "userId", required = false) Integer userId,
             @RequestParam(value = "username", required = false) String username,
             @RequestParam(value = "categoryId", required = false, defaultValue = "1") Integer categoryId) {
+        log.info("========== 开始上传文档 ==========");
+        log.info("原始文件名: {}", file.getOriginalFilename());
+        log.info("文件类型: {}", file.getContentType());
+        log.info("文件大小: {} bytes ({})", file.getSize(), FileUploadUtil.formatFileSize(file.getSize()));
+        log.info("描述: {}", description);
+        log.info("用户ID: {}, 用户名: {}", userId, username);
+        log.info("分类ID: {}", categoryId);
+        
         try {
             if (file.isEmpty()) {
+                log.warn("上传文件为空");
                 return AjaxResult.error("上传文件不能为空");
             }
             
             // 上传文件
+            log.debug("开始执行文件上传...");
             String filePath = fileUploadUtil.uploadDocument(file);
+            log.info("文件上传成功，访问路径: {}", filePath);
             
             // 计算文件大小
             String fileSize = FileUploadUtil.formatFileSize(file.getSize());
             
             // 计算文件MD5
+            log.debug("开始计算文件MD5...");
             String md5 = FileUploadUtil.calculateMD5(file);
+            log.info("文件MD5: {}", md5);
             
             // 保存文档信息到数据库
+            log.debug("开始保存文档信息到数据库...");
               Material material = new Material();
               material.setTitle(file.getOriginalFilename());
               material.setDescription(description);
@@ -124,6 +155,7 @@ public class FileUploadController {
               material.setViewCount(0); // 浏览次数初始为0
               
               materialService.save(material);
+              log.info("文档信息保存成功，素材ID: {}", material.getId());
             
             // 构建返回结果
               Map<String, Object> result = new HashMap<>();
@@ -133,14 +165,19 @@ public class FileUploadController {
               result.put("md5", md5);
               result.put("materialId", material.getId());
               
+              log.info("========== 文档上传完成 ==========");
               return AjaxResult.success("文档上传成功", result);
         } catch (IllegalArgumentException e) {
+            log.error("参数校验失败: {}", e.getMessage());
             return AjaxResult.error(e.getMessage());
         } catch (IOException e) {
+            log.error("文件上传IO异常: {}", e.getMessage(), e);
             return AjaxResult.error("文件上传失败：" + e.getMessage());
         } catch (NoSuchAlgorithmException e) {
+            log.error("MD5计算异常: {}", e.getMessage(), e);
             return AjaxResult.error("文件MD5计算失败：" + e.getMessage());
         } catch (Exception e) {
+            log.error("上传异常: {}", e.getMessage(), e);
             return AjaxResult.error("上传失败：" + e.getMessage());
         }
     }

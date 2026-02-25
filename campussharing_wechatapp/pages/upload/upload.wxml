@@ -41,7 +41,7 @@
       <view class="file-info" wx:if="{{fileInfo.fileName}}">
         <view class="file-name">{{fileInfo.fileName}}</view>
         <view class="file-type">文件类型：{{fileInfo.fileType || '未识别'}}</view>
-        <view class="file-size">文件大小：{{fileInfo.fileSize}}B</view>
+        <view class="file-size">文件大小：{{fileInfo.fileSizeStr}}</view>
       </view>
     </view>
 

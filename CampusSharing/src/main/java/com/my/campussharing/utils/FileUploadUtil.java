@@ -1,5 +1,6 @@
 package com.my.campussharing.utils;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
@@ -23,6 +24,7 @@ import java.util.UUID;
  * @description 文件上传工具类，提供文件上传、文件大小计算等功能
  * @createDate 2025-11-06 16:39:33
  */
+@Slf4j
 @Component
 public class FileUploadUtil {
     
@@ -58,19 +60,29 @@ public class FileUploadUtil {
      * @throws IOException 上传异常
      */
     public String uploadAvatar(MultipartFile file) throws IOException {
+        log.debug("开始上传头像文件...");
+        
         // 验证文件类型
-        if (!ALLOWED_IMAGE_TYPES.contains(file.getContentType())) {
+        String contentType = file.getContentType();
+        log.debug("验证文件类型: {}", contentType);
+        if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
+            log.warn("不支持的文件类型: {}", contentType);
             throw new IllegalArgumentException("只支持上传JPG、PNG、GIF、BMP、WEBP格式的图片");
         }
         
         // 验证文件大小（头像限制为5MB）
-        if (file.getSize() > 5 * 1024 * 1024) {
+        long fileSize = file.getSize();
+        log.debug("验证文件大小: {} bytes", fileSize);
+        if (fileSize > 5 * 1024 * 1024) {
+            log.warn("文件大小超出限制: {} bytes > 5MB", fileSize);
             throw new IllegalArgumentException("头像文件大小不能超过5MB");
         }
         
         // 确保上传目录存在
+        log.debug("检查上传目录: {}", avatarPath);
         File dir = new File(avatarPath);
         if (!dir.exists()) {
+            log.info("创建上传目录: {}", avatarPath);
             dir.mkdirs();
         }
         
@@ -78,13 +90,18 @@ public class FileUploadUtil {
         String originalFilename = file.getOriginalFilename();
         String extension = getFileExtension(originalFilename);
         String newFilename = generateUniqueFilename(extension);
+        log.debug("生成新文件名: {} -> {}", originalFilename, newFilename);
         
         // 保存文件
         Path filePath = Paths.get(avatarPath, newFilename);
+        log.info("保存文件到: {}", filePath.toAbsolutePath());
         Files.copy(file.getInputStream(), filePath);
+        log.info("文件保存成功");
         
         // 返回访问路径
-        return "/avatar/" + newFilename;
+        String accessPath = "/avatar/" + newFilename;
+        log.debug("返回访问路径: {}", accessPath);
+        return accessPath;
     }
     
     /**
@@ -94,19 +111,29 @@ public class FileUploadUtil {
      * @throws IOException 上传异常
      */
     public String uploadDocument(MultipartFile file) throws IOException {
+        log.debug("开始上传文档文件...");
+        
         // 验证文件类型
-        if (!ALLOWED_DOCUMENT_TYPES.contains(file.getContentType())) {
+        String contentType = file.getContentType();
+        log.debug("验证文件类型: {}", contentType);
+        if (!ALLOWED_DOCUMENT_TYPES.contains(contentType)) {
+            log.warn("不支持的文件类型: {}", contentType);
             throw new IllegalArgumentException("不支持的文件格式");
         }
         
         // 验证文件大小
-        if (file.getSize() > maxSize) {
+        long fileSize = file.getSize();
+        log.debug("验证文件大小: {} bytes, 最大允许: {} bytes", fileSize, maxSize);
+        if (fileSize > maxSize) {
+            log.warn("文件大小超出限制: {} bytes > {} bytes", fileSize, maxSize);
             throw new IllegalArgumentException("文件大小不能超过" + formatFileSize(maxSize));
         }
         
         // 确保上传目录存在
+        log.debug("检查上传目录: {}", documentPath);
         File dir = new File(documentPath);
         if (!dir.exists()) {
+            log.info("创建上传目录: {}", documentPath);
             dir.mkdirs();
         }
         
@@ -114,13 +141,18 @@ public class FileUploadUtil {
         String originalFilename = file.getOriginalFilename();
         String extension = getFileExtension(originalFilename);
         String newFilename = generateUniqueFilename(extension);
+        log.debug("生成新文件名: {} -> {}", originalFilename, newFilename);
         
         // 保存文件
         Path filePath = Paths.get(documentPath, newFilename);
+        log.info("保存文件到: {}", filePath.toAbsolutePath());
         Files.copy(file.getInputStream(), filePath);
+        log.info("文件保存成功");
         
         // 返回访问路径
-        return "/document/" + newFilename;
+        String accessPath = "/document/" + newFilename;
+        log.debug("返回访问路径: {}", accessPath);
+        return accessPath;
     }
     
     /**

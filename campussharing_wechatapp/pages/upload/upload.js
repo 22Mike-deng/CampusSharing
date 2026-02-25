@@ -1,6 +1,21 @@
 // pages/upload/upload.js
 const app = getApp()
 
+/**
+ * 格式化文件大小
+ * @param {number} size 文件大小（字节）
+ * @returns {string} 格式化后的文件大小
+ */
+function formatFileSize(size) {
+  if (size <= 0) return '0 B'
+  
+  const units = ['B', 'KB', 'MB', 'GB', 'TB']
+  const digitGroups = Math.floor(Math.log10(size) / Math.log10(1024))
+  const index = Math.min(digitGroups, units.length - 1)
+  
+  return (size / Math.pow(1024, index)).toFixed(2) + ' ' + units[index]
+}
+
 Page({
   /**
    * 页面的初始数据
@@ -295,6 +310,7 @@ Page({
             fileName: material.title + '.' + material.fileType,
             fileType: material.fileType,
             fileSize: material.fileSize,
+            fileSizeStr: formatFileSize(material.fileSize),
             filePath: material.fileUrl,
             tempFilePath: ''
           }
@@ -550,6 +566,7 @@ Page({
             fileName: fileName,
             fileType: fileExtension,
             fileSize: file.size,
+            fileSizeStr: formatFileSize(file.size),
             filePath: '',
             tempFilePath: file.path
           }
@@ -1298,6 +1315,7 @@ Page({
         fileName: '',
         fileType: '',
         fileSize: 0,
+        fileSizeStr: '',
         filePath: '',
         tempFilePath: ''
       },
